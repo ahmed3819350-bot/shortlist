@@ -49,6 +49,10 @@
     /* 1. Header */
     header.top { position: sticky; top: 0; z-index: 10; background: var(--bg); transition: background-color .2s; }
     header.top .wrap { display: flex; align-items: center; gap: 20px; padding: 16px 32px; border-bottom: 1px solid var(--line); }
+    /* How far down the page you are: fills along the header's lower edge (shortlist-stage.js). */
+    header.top::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #1D5C63; transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none; }
+    :root[data-theme="dark"] header.top::after { background: var(--accent); }
+    .stage header.top::after { transition: transform .9s var(--glide); }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-family: var(--head); font-size: 29px; font-weight: 500; }
     .brand:hover { color: var(--text); }
     .brand svg { width: 36px; height: 36px; flex: none; }

@@ -19,7 +19,13 @@
 
     var on = function () { return root.classList.contains('stage'); };
     var step = function () { return (root.scrollHeight - innerHeight) / last; };
-    var tell = function () { document.dispatchEvent(new CustomEvent('stage', { detail: screens[now].id })); };
+    var bar = document.querySelector('header.top');
+    // The line under the header: section by section here, with the scroll position on an ordinary page.
+    var mark = function () {
+      var max = root.scrollHeight - innerHeight;
+      bar.style.setProperty('--progress', on() ? now / last : max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : 0);
+    };
+    var tell = function () { mark(); document.dispatchEvent(new CustomEvent('stage', { detail: screens[now].id })); };
     var settle = function () { line = false; anchor = Math.round(now * step()); if (Math.abs(scrollY - anchor) > 1) scrollTo({ top: anchor, behavior: 'instant' }); };
 
     function pull(px) {
@@ -44,7 +50,7 @@
 
     function read() {
       frame = 0;
-      if (!on()) return;
+      if (!on()) { mark(); return; }
       var y = scrollY, d = y - anchor, left = since + DWELL - performance.now(), max = root.scrollHeight - innerHeight;
       clearTimeout(idle); idle = setTimeout(rest, IDLE);
       if (left > 0) { clearTimeout(again); again = setTimeout(read, left + 5); if (same) anchor = y; return; } // a fresh scroll waits its turn
@@ -94,12 +100,13 @@
       var was = on();
       root.classList.toggle('stage', fits.matches);
       if (on()) { settle(); if (!was) tell(); } else if (was) { document.dispatchEvent(new CustomEvent('stage', { detail: null })); screens[now].scrollIntoView({ behavior: 'instant' }); }
+      mark();
     };
     addEventListener('resize', size); fits.addEventListener('change', size);
 
     // A reload or a link to a section opens on it.
     addEventListener('load', function () {
-      if (!on()) return;
+      if (!on()) { mark(); return; }
       var n = screens.indexOf(document.getElementById(location.hash.slice(1)));
       go(n >= 0 ? n : Math.round(scrollY / step()));
       tell();
