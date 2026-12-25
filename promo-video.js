@@ -26,11 +26,23 @@
     video.pause();
   }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
-      if (!visible && !video.paused) video.pause();
+    // Below the first screen at load: play one frame now, so the decoder is ready before anyone scrolls.
+    var warm = userPaused || !video.requestVideoFrameCallback;
+    if (!warm) {
+      video.requestVideoFrameCallback(function () { warm = true; if (!visible) video.pause(); });
+      play();
+    }
+    var soon = 0, inWindow = true, section = null; // section: the one on show, where they share one spot (shortlist-stage.js)
+    var update = function () {
+      visible = inWindow && (section === null || section === 'tour');
+      if (!visible && !video.paused) { if (warm) video.pause(); }
       else if (visible && video.paused && !userPaused) play();
-    }, { threshold: 0.15 }).observe(video);
+    };
+    new IntersectionObserver(function (entries) { inWindow = entries[0].isIntersecting; update(); }, { threshold: 0.15 }).observe(video);
+    document.addEventListener('stage', function (e) {
+      section = e.detail; clearTimeout(soon);
+      if (section === 'tour') soon = setTimeout(update, 850); else update(); // starts once the section has settled
+    });
   }
   paint();
 })();

@@ -15,13 +15,15 @@
       if (reduce() || !details.animate) return; // native toggle
       e.preventDefault();
       if (running) running.cancel();
-      var closed = summary.offsetHeight;
+      var closed = summary.offsetHeight + details.offsetHeight - details.clientHeight; // with the row's border
       var start = details.offsetHeight;
       details.style.overflow = 'hidden';
 
       if (!details.open || details.classList.contains('closing')) {
         details.classList.remove('closing');
         details.open = true;
+        // Where the sections share one spot, one open answer per column keeps them all on screen.
+        if (document.documentElement.classList.contains('stage')) Array.prototype.forEach.call(details.parentNode.children, function (o) { if (o !== details && o.open && !o.classList.contains('closing')) o.querySelector('summary').click(); });
         var end = closed + answer.offsetHeight + parseFloat(getComputedStyle(answer).marginTop) + parseFloat(getComputedStyle(answer).marginBottom);
         running = details.animate({ height: [start + 'px', end + 'px'] }, { duration: 420, easing: EASE });
         answer.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 380, delay: 60, easing: EASE, fill: 'backwards' });

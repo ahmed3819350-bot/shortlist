@@ -1,6 +1,6 @@
 // Download settings for the Shortlist website: change these values for each release.
 window.SHORTLIST_SITE = {
-  downloadUrl: 'https://github.com/ahmed3819350-bot/shortlist/releases/latest/download/Shortlist-Setup-0.2.1.exe',
+  downloadUrl: 'https://github.com/ahmed3819350-bot/shortlist/releases/latest/download/Shortlist-Setup-0.3.0.exe',
   version: '0.3.0',
   size: '126 MB'
 };

@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var tabs = document.querySelectorAll('.tabs button');
   var bar = document.querySelector('.tabs');
   var caption = document.getElementById('slide-caption');
-  var MS = 6000, i = 0, timer = null, paused = false;
+  var MS = 6000, i = 0, timer = null, paused = false, seen = true;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   bar.style.setProperty('--slide-ms', MS + 'ms');
   if (still) bar.classList.add('paused');
@@ -25,9 +25,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function schedule() {
     clearTimeout(timer);
-    if (!still && !paused) timer = setTimeout(function () { go(i + 1); }, MS);
+    if (!still && !paused && seen) timer = setTimeout(function () { go(i + 1); }, MS);
   }
-  function pause(p) { paused = p; bar.classList.toggle('paused', p || still); if (p) clearTimeout(timer); else schedule(); }
+  function pause(p) { paused = p; bar.classList.toggle('paused', p || still || !seen); if (p) clearTimeout(timer); else schedule(); }
 
   Array.prototype.forEach.call(tabs, function (t, k) {
     t.addEventListener('click', function () { go(k); });
@@ -42,6 +42,16 @@ document.addEventListener('DOMContentLoaded', function () {
     el.addEventListener('focusin', function () { pause(true); });
     el.addEventListener('focusout', function () { pause(false); });
   });
+  var inWindow = true, section = null; // section: the one on show, where they share one spot (shortlist-stage.js)
+  function look() {
+    var was = seen;
+    seen = inWindow && (section === null || section === 'screens');
+    if (seen === was) return;
+    if (seen) { go(i); pause(paused); } else { pause(paused); clearTimeout(timer); }
+  }
+  // Off screen the carousel rests, so it costs nothing while the visitor reads the other sections.
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inWindow = e[0].isIntersecting; look(); }, { threshold: 0.2 }).observe(frame);
+  document.addEventListener('stage', function (e) { section = e.detail; look(); });
   document.addEventListener('visibilitychange', function () { pause(document.hidden); });
   go(0);
 });

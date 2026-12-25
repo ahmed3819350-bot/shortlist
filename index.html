@@ -9,6 +9,7 @@
   <title>Shortlist: tailored CVs and cover letters for Windows</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231D5C63'/%3E%3Crect x='22' y='28' width='56' height='11' rx='1' fill='%23fff'/%3E%3Crect x='22' y='44.5' width='40' height='11' rx='1' fill='%23fff'/%3E%3Crect x='22' y='61' width='22' height='11' rx='1' fill='%23fff'/%3E%3C/svg%3E" />
   <script src="shortlist-theme.js"></script>
+  <script src="shortlist-stage.js"></script>
   <script src="shortlist-motion.js"></script>
   <script src="site-config.js"></script>
   <script src="shortlist-slides.js"></script>
@@ -42,15 +43,17 @@
     a:hover { color: var(--accent-p); }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .wrap { max-width: 1200px; margin: 0 auto; }
-    /* Menu links stop below the sticky header: --header-h is its measured height (shortlist-theme.js), plus breathing room. */
-    #top, #how, #privacy, #download { scroll-margin-top: calc(var(--header-h, 128px) + 24px); }
+    /* Menu links stop below the sticky header: --header-h is its measured height (shortlist-theme.js), the exact start of a section. */
+    #top, #tour, #how, #privacy, #download { scroll-margin-top: var(--header-h, 77px); }
 
     /* 1. Header */
     header.top { position: sticky; top: 0; z-index: 10; background: var(--bg); transition: background-color .2s; }
-    header.top .wrap { display: flex; align-items: center; gap: 20px; padding: 24px 32px; border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; gap: 20px; padding: 16px 32px; border-bottom: 1px solid var(--line); }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-family: var(--head); font-size: 29px; font-weight: 500; }
     .brand:hover { color: var(--text); }
     .brand svg { width: 36px; height: 36px; flex: none; }
+    /* The serif sits high in its line box: this centres the capital S on the mark. */
+    .brand span { line-height: 1; transform: translateY(var(--brand-dy, .11em)); }
     header nav { margin-left: auto; display: flex; align-items: center; gap: 32px; font-size: 17px; }
     header nav a.link { color: var(--muted); text-decoration: none; }
     header nav a.link:hover { color: var(--text); }
@@ -78,14 +81,16 @@
     .note { font-size: 14px; color: var(--muted); }
 
     /* 2. Hero */
-    .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 88px 32px 56px; }
-    .hero h1 { font-family: var(--head); font-weight: 500; font-size: clamp(40px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.015em; max-width: 900px; text-wrap: balance; }
+    .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 32px; }
+    .hero h1 { font-family: var(--head); font-weight: 500; font-size: clamp(40px, min(6vw, 9.6vh), 72px); line-height: 1.04; letter-spacing: -0.015em; max-width: 900px; text-wrap: balance; }
     .lead { font-size: 18px; color: var(--body); max-width: 620px; }
     .hero .row { margin-top: 8px; }
 
     /* Promo video: 1920 x 1080, loops muted under the headline, with a pause button */
-    .promo { padding: 0 32px 72px; }
-    .promo-frame { will-change: transform; position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--surface2); box-shadow: 0 24px 60px -24px rgba(27, 26, 23, 0.28); }
+    .promo { padding: 28px 32px; }
+    .promo-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #F3F0E7; }
+    /* The video's own cream sits behind it, so no dark edge shows while it moves; the light page adds a fine line on top. */
+    :root:not([data-theme="dark"]) .promo-frame::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: inherit; pointer-events: none; }
     .promo-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
     .promo-toggle { position: absolute; right: 14px; bottom: 14px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; opacity: .82; transition: opacity .15s; }
     .promo-toggle:hover, .promo-toggle:focus-visible { opacity: 1; }
@@ -93,8 +98,8 @@
     .promo-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
     /* 3. App preview: a 1440 x 900 screenshot of the Review screen in a window frame */
-    .preview { padding: 0 32px 96px; }
-    .frame { will-change: transform; position: relative; width: 100%; aspect-ratio: 1440 / 900; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--pagebg); box-shadow: 0 24px 60px -24px rgba(27, 26, 23, 0.28); container-type: inline-size; }
+    .preview { padding: 28px 32px; }
+    .frame { position: relative; width: 100%; aspect-ratio: 1440 / 900; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--pagebg); container-type: inline-size; }
     .frame img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .frame .dark-only { display: none; }
     :root[data-theme="dark"] .frame .dark-only { display: block; }
@@ -104,8 +109,8 @@
     .controls svg { width: calc(100cqw * 10 / 1440); height: auto; fill: none; stroke: currentColor; stroke-width: 1; }
     .caption { margin-top: 10px; font-size: 14px; color: var(--muted); min-height: 1.55em; }
     /* Slides: four screens cross-fade in the frame; the tabs underneath choose one */
-    .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
-    .slide.on { opacity: 1; }
+    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+    .slide.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
     .tabs button { position: relative; height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 13px var(--ui); cursor: pointer; overflow: hidden; transition: background-color .12s, color .12s; }
     .tabs button:hover { background: var(--surface2); color: var(--text); }
@@ -116,7 +121,7 @@
 
     /* 4. How it works */
     h2 { font-family: var(--head); font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; }
-    .how { display: flex; flex-direction: column; gap: 32px; padding: 0 32px 96px; }
+    .how { display: flex; flex-direction: column; gap: 40px; padding: 72px 32px; }
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
     .step { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--rule-strong); padding-top: 18px; }
     .step .n { font-family: var(--head); font-size: 40px; font-weight: 500; line-height: 1; color: var(--accent); }
@@ -130,14 +135,14 @@
     .privacy .paras { display: flex; flex-direction: column; gap: 14px; color: var(--body); }
 
     /* 6. Download */
-    .download { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; padding: 96px 32px; }
+    .download { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; padding: 72px 32px; }
     .download h2 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.1; }
     .version { font-family: var(--mono); font-size: 13px; color: var(--muted); }
     .download .note { max-width: 640px; }
     .download .row { justify-content: center; flex-wrap: wrap; }
 
     /* FAQ */
-    .faq { display: flex; flex-direction: column; gap: 40px; padding: 96px 32px 0; }
+    .faq { display: flex; flex-direction: column; gap: 40px; padding: 72px 32px; }
     .faq h2 { text-align: center; }
     /* Two stacks of four, so opening a question only moves its own column */
     .faq-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
@@ -165,19 +170,68 @@
     .to-top:hover { background: var(--surface2); }
     .to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* Scroll reveal: added by shortlist-motion.js, so without JavaScript nothing is hidden */
-    .motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--d, 0ms); }
-    .motion .frame.reveal { transform: translateY(28px) scale(.985); }
+    /* Entrance on load (hero), and on scroll where the browser has no scroll-linked animation: added by shortlist-motion.js */
+    .motion .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--d, 0ms); }
     .motion .reveal.in { opacity: 1; transform: none; }
+
+    /* Sections: the first one fills the window. */
+    .mark { width: 56px; height: 56px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    .privacy .mark { margin-bottom: 20px; }
+    .next { position: absolute; left: 50%; bottom: 22px; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
+    .next:hover { color: var(--text); }
+    .next svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .screen { position: relative; }
+    #top.screen { min-height: calc(100vh - var(--header-h, 77px)); min-height: calc(100svh - var(--header-h, 77px)); display: flex; flex-direction: column; justify-content: center; }
+
+    /* On a computer the sections share one spot under the header and hand over in place (shortlist-stage.js). */
+    .stage { --room: calc(100svh - var(--header-h, 77px)); --ease: cubic-bezier(.22, 1, .36, 1); --glide: cubic-bezier(.3, .1, .15, 1); }
+    .stage main { height: calc(var(--room) + var(--steps, 6) * 60svh); }
+    .stage .screen { position: fixed; top: var(--header-h, 77px); left: 0; right: 0; bottom: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .45s cubic-bezier(.4, 0, .4, 1); }
+    .stage .screen.on { opacity: 1; pointer-events: auto; transition: opacity .7s cubic-bezier(.35, 0, .3, 1) .12s; }
+    .stage .screen > .wrap { width: 100%; }
+    .stage .screen.out > .wrap { transform: translateY(calc(var(--dir, 1) * -96px)); transition: transform .8s var(--glide); }
+    /* The media shrinks to fit the window. */
+    .stage .promo-frame { max-width: calc((var(--room) - 56px) * 16 / 9); margin: 0 auto; }
+    .stage .preview .fit { width: 100%; max-width: calc((var(--room) - 150px) * 1.6); margin: 0 auto; }
+    /* Top-aligned, so opening a question never moves the ones above it. */
+    .stage #faq { justify-content: flex-start; padding-top: clamp(0px, calc((var(--room) - 600px) / 2), 160px); }
+    .stage .faq { gap: 32px; padding-top: 48px; padding-bottom: 0; }
+    .stage #download { bottom: var(--footer-h, 76px); }
+    .stage footer { position: fixed; left: 0; right: 0; bottom: 0; opacity: 0; pointer-events: none; transition: opacity .3s ease-out; }
+    .stage.at-end footer { opacity: 1; pointer-events: auto; }
+
+    /* How each section arrives */
+    /* One movement: the old section drifts away as the new one follows it in, on the same curve. */
+    @keyframes arrive { from { transform: translateY(calc(var(--dir, 1) * 96px)); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 22px)); } }
+    @keyframes grow { from { transform: scale(.93); } }
+    @keyframes draw { from { transform: scaleX(0); } }
+    @keyframes lock { from { transform: translateY(-4.5px); } }
+    @keyframes drop { from { transform: translateY(-13px); } }
+    .stage.moved .on :is(.how h2, .step, .mark, .privacy h2, .paras p, .faq h2, .faq details, .download > *) { animation: rise .85s var(--ease) calc(.1s + var(--d, 0ms)) backwards; }
+    .stage.moved .screen.on > .wrap { animation: arrive .9s var(--glide) backwards; }
+    .stage.moved .on :is(.promo-frame, .fit) { animation: grow 1s var(--glide) backwards; }
+    /* How it works: 1, 2, 3 in turn, each under a line that draws itself. */
+    .stage .how .step { border-top-color: transparent; position: relative; }
+    .stage .how .step::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--rule-strong); transform-origin: left; }
+    .stage.moved .on .step::before { animation: draw 1s var(--ease) calc(.12s + var(--d, 0ms)) backwards; }
+    .stage .step:nth-child(1) { --d: 80ms; } .stage .step:nth-child(2) { --d: 190ms; } .stage .step:nth-child(3) { --d: 300ms; }
+    /* Privacy: the padlock closes. Download: the arrow drops into its tray. */
+    .stage.moved .on .shackle { animation: lock .4s var(--ease) .5s backwards; }
+    .stage.moved .on .drop { animation: drop .6s var(--ease) .35s backwards; }
+    .stage .privacy h2 { --d: 60ms; } .stage .paras p:nth-child(1) { --d: 130ms; } .stage .paras p:nth-child(2) { --d: 210ms; }
+    .stage .faq details:nth-child(1) { --d: 60ms; } .stage .faq details:nth-child(2) { --d: 120ms; } .stage .faq details:nth-child(3) { --d: 180ms; } .stage .faq details:nth-child(4) { --d: 240ms; }
+    .stage .download h2 { --d: 60ms; } .stage .download .row { --d: 130ms; } .stage .download .note { --d: 200ms; }
 
     @media (max-width: 720px) {
       header nav a.link { display: none; }
-      header nav { gap: 12px; }
+      header nav { gap: 10px; } header.top .wrap { gap: 12px; } .brand { font-size: 26px; gap: 10px; } .brand svg { width: 32px; height: 32px; } .btn-nav { padding: 0 16px; }
       header.top .wrap, .hero, .promo, .preview, .how, .privacy, .faq, .download, footer .wrap { padding-left: 20px; padding-right: 20px; }
       .faq-cols { grid-template-columns: minmax(0, 1fr); }
       .faq-cols .faq-list + .faq-list { border-top: 0; }
       .hero { padding-top: 56px; }
     }
+    @media (max-width: 359px) { header .btn-nav { display: none; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body, .theme-switch .thumb, .to-top { transition: none; } }
   </style>
 </head>
@@ -186,7 +240,7 @@
     <div class="wrap">
       <a class="brand" href="#top">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#1D5C63"/><rect x="22" y="28" width="56" height="11" rx="1" fill="#fff"/><rect x="22" y="44.5" width="40" height="11" rx="1" fill="#fff"/><rect x="22" y="61" width="22" height="11" rx="1" fill="#fff"/></svg>
-        Shortlist
+        <span>Shortlist</span>
       </a>
       <nav>
         <a class="link" href="#how">How it works</a>
@@ -202,7 +256,8 @@
   </header>
 
   <main>
-    <div class="wrap hero" id="top">
+    <div class="screen on" id="top">
+    <div class="wrap hero">
       <h1>A tailored CV and cover letter for every job, built from the one you already have.</h1>
       <p class="lead">Import your master CV once: the long version, with everything you have done. Paste a job posting. Shortlist picks your most relevant experience, shows you why, and saves both documents as PDFs.</p>
       <div class="row">
@@ -213,31 +268,37 @@
         <span class="note">Windows 10 and 11 · 64-bit · Works offline</span>
       </div>
     </div>
+    <a class="next" href="#tour" aria-label="See the video tour"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11.5M5.5 11l4.5 4.5 4.5-4.5"/></svg></a>
+    </div>
 
+    <div class="screen" id="tour">
     <div class="wrap promo">
       <div class="promo-frame">
         <video id="promo-video" src="assets/shortlist-promo.mp4" width="1920" height="1080" autoplay muted loop playsinline preload="auto" aria-label="A 30-second tour of Shortlist: import your CV, paste a job, see your fit, and get a tailored CV and cover letter."></video>
         <button class="promo-toggle" id="promo-toggle" type="button" aria-label="Pause the video" title="Pause"></button>
       </div>
     </div>
+    </div>
 
+    <div class="screen" id="screens">
     <div class="wrap preview">
+      <div class="fit">
       <div class="frame" id="slides" aria-roledescription="carousel" aria-label="Shortlist screens">
         <div class="slide on" data-caption="The Review screen. Click any line of the CV to edit it, approve each document, then save.">
-          <img decoding="async" class="light-only" src="screens/site-preview.webp" width="2880" height="1800" alt="Shortlist's Review screen: a tailored two-page CV and a one-page cover letter side by side, with the CV approved." />
-          <img decoding="async" class="dark-only" src="screens/site-preview-dark.webp" width="2880" height="1800" loading="lazy" alt="" />
+          <img decoding="async" class="light-only" src="screens/site-preview-1600.webp" srcset="screens/site-preview-1600.webp 1600w, screens/site-preview.webp 2880w" sizes="(min-width: 721px) min(1136px, 100vw), 100vw" width="2880" height="1800" alt="Shortlist's Review screen: a tailored two-page CV and a one-page cover letter side by side, with the CV approved." />
+          <img decoding="async" class="dark-only" src="screens/site-preview-dark-1600.webp" srcset="screens/site-preview-dark-1600.webp 1600w, screens/site-preview-dark.webp 2880w" sizes="(min-width: 721px) min(1136px, 100vw), 100vw" width="2880" height="1800" loading="lazy" alt="" />
         </div>
         <div class="slide" data-caption="Before you build anything, Shortlist shows how well you fit the job and which skills you can prove.">
-          <img decoding="async" class="light-only" src="screens/site-fit.webp" width="2880" height="1800" loading="lazy" alt="A job posting analysed: a Strong fit verdict, the degree check and a gap report of proven, listed and missing skills." />
-          <img decoding="async" class="dark-only" src="screens/site-fit-dark.webp" width="2880" height="1800" loading="lazy" alt="" />
+          <img decoding="async" class="light-only" src="screens/site-fit-1600.webp" srcset="screens/site-fit-1600.webp 1600w, screens/site-fit.webp 2880w" sizes="(min-width: 721px) min(1136px, 100vw), 100vw" width="2880" height="1800" loading="lazy" alt="A job posting analysed: a Strong fit verdict, the degree check and a gap report of proven, listed and missing skills." />
+          <img decoding="async" class="dark-only" src="screens/site-fit-dark-1600.webp" srcset="screens/site-fit-dark-1600.webp 1600w, screens/site-fit-dark.webp 2880w" sizes="(min-width: 721px) min(1136px, 100vw), 100vw" width="2880" height="1800" loading="lazy" alt="" />
         </div>
         <div class="slide" data-caption="Every application you save, with its fit and where it stands: saved, applied, interview, offer or rejected.">
-          <img decoding="async" class="light-only" src="screens/site-apps.webp" width="2880" height="1800" loading="lazy" alt="The Applications screen listing five saved applications with their fit and status." />
-          <img decoding="async" class="dark-only" src="screens/site-apps-dark.webp" width="2880" height="1800" loading="lazy" alt="" />
+          <img decoding="async" class="light-only" src="screens/site-apps-1600.webp" srcset="screens/site-apps-1600.webp 1600w, screens/site-apps.webp 2880w" sizes="(min-width: 721px) min(1136px, 100vw), 100vw" width="2880" height="1800" loading="lazy" alt="The Applications screen listing five saved applications with their fit and status." />
+          <img decoding="async" class="dark-only" src="screens/site-apps-dark-1600.webp" srcset="screens/site-apps-dark-1600.webp 1600w, screens/site-apps-dark.webp 2880w" sizes="(min-width: 721px) min(1136px, 100vw), 100vw" width="2880" height="1800" loading="lazy" alt="" />
         </div>
         <div class="slide" data-caption="CV health scores your master CV, so every application starts from stronger material.">
-          <img decoding="async" class="light-only" src="screens/site-health.webp" width="2880" height="1800" loading="lazy" alt="The CV health card scoring a master CV 85 out of 100, with checks for figures, results, depth and skills." />
-          <img decoding="async" class="dark-only" src="screens/site-health-dark.webp" width="2880" height="1800" loading="lazy" alt="" />
+          <img decoding="async" class="light-only" src="screens/site-health-1600.webp" srcset="screens/site-health-1600.webp 1600w, screens/site-health.webp 2880w" sizes="(min-width: 721px) min(1136px, 100vw), 100vw" width="2880" height="1800" loading="lazy" alt="The CV health card scoring a master CV 85 out of 100, with checks for figures, results, depth and skills." />
+          <img decoding="async" class="dark-only" src="screens/site-health-dark-1600.webp" srcset="screens/site-health-dark-1600.webp 1600w, screens/site-health-dark.webp 2880w" sizes="(min-width: 721px) min(1136px, 100vw), 100vw" width="2880" height="1800" loading="lazy" alt="" />
         </div>
         <div class="controls" aria-hidden="true">
           <span><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></span>
@@ -252,28 +313,36 @@
         <button role="tab" aria-selected="false">CV health</button>
       </div>
       <p class="caption" id="slide-caption" aria-live="polite">The Review screen. Click any line of the CV to edit it, approve each document, then save.</p>
+      </div>
+    </div>
     </div>
 
-    <section class="wrap how" id="how">
+    <section class="screen" id="how">
+    <div class="wrap how">
       <h2>How it works</h2>
       <div class="steps">
         <div class="step"><span class="n">1</span><h3>Import your master CV</h3><p>Bring in your full CV once, with every role, project and bullet. Shortlist checks it and remembers your contact details.</p></div>
         <div class="step"><span class="n">2</span><h3>Paste a job posting</h3><p>It reads what the job asks for, and flags right-to-work and degree requirements. It also shows which skills you can prove, which you only list and which are missing.</p></div>
         <div class="step"><span class="n">3</span><h3>Review, edit and save</h3><p>See a two-page CV and a one-page cover letter. Swap or reword any bullet, approve each document, and save the PDFs with their LaTeX source.</p></div>
       </div>
+    </div>
     </section>
 
-    <div class="band">
-      <section class="wrap privacy" id="privacy">
-        <h2>Your CV never leaves your computer.</h2>
+    <section class="band screen" id="privacy">
+      <div class="wrap privacy">
+        <div>
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="shackle" d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/><rect x="4.5" y="11" width="15" height="10" rx="2.2" fill="var(--surface)"/><path d="M12 15v2.2"/></svg>
+          <h2>Your CV never leaves your computer.</h2>
+        </div>
         <div class="paras">
           <p>Shortlist works fully offline. There is no account, no upload and no cloud. Everything it reads and writes stays in your Documents folder.</p>
           <p>It only uses experience you have written. If the job asks for a skill you don't have, Shortlist tells you rather than claiming it.</p>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <section class="wrap faq" id="faq">
+    <section class="screen" id="faq">
+    <div class="wrap faq">
       <h2>Questions</h2>
       <div class="faq-cols">
       <div class="faq-list">
@@ -289,9 +358,12 @@
         <details><summary>Is there a Mac version?</summary><p>Not yet. Shortlist runs on Windows 10 and 11, and it is coming to macOS soon.</p></details>
       </div>
       </div>
+    </div>
     </section>
 
-    <section class="wrap download" id="download">
+    <section class="screen" id="download">
+    <div class="wrap download">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5"/><path d="M4 16v4.5h16V16"/></svg>
       <h2>Get Shortlist for Windows</h2>
       <div class="row">
         <a class="btn-primary" data-download href="https://github.com/ahmed3819350-bot/shortlist/releases/latest" rel="noopener">
@@ -301,6 +373,7 @@
         <span class="version" data-version>Version 0.3.0 · 126 MB</span>
       </div>
       <p class="note">Windows may show a SmartScreen notice the first time you run the installer. Choose "More info", then "Run anyway".</p>
+    </div>
     </section>
   </main>
 
