@@ -16,7 +16,7 @@ The result must match the checksum in the release notes. Release tags are protec
 
 ## How Shortlist handles your data
 
-- It makes no network requests. Your CV, profile and job postings never leave your computer.
+- It works offline. It goes online in two cases only: if you turn on update checks, it asks GitHub for the latest version number; if you send a bug report, it sends what is in the report window. Your CV, profile and job postings are never uploaded.
 - Your profile and settings are stored in `%APPDATA%\Shortlist`. Your documents are saved to the folder you choose.
 - The app window runs sandboxed, cannot navigate to websites or open other windows, and only accepts requests from its own pages.
 - The PDF engine runs in untrusted mode, with shell commands and other risky features turned off.

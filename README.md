@@ -79,4 +79,4 @@ Shortlist works offline. Your profile and settings stay in `%APPDATA%\Shortlist`
 
 Jake's resume layout is adapted from "Resume in Latex" by Jake Gutierrez, based on [sb2nov/resume](https://github.com/sb2nov/resume), under the MIT License.
 
-© 2026 Shortlist. All rights reserved.
+© 2026 Shortlist. All rights reserved. Free to download and use; copying, changing or redistributing the app, its design or this site is not allowed. See the [licence](LICENSE).
