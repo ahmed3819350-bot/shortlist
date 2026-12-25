@@ -192,8 +192,8 @@
     .stage main { height: calc(var(--room) + var(--steps, 6) * 60svh); }
     .stage .screen { position: fixed; top: var(--header-h, 77px); left: 0; right: 0; bottom: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .45s cubic-bezier(.4, 0, .4, 1); }
     .stage .screen.on { opacity: 1; pointer-events: auto; transition: opacity .7s cubic-bezier(.35, 0, .3, 1) .12s; }
-    .stage .screen > .wrap { width: 100%; }
-    .stage .screen.out > .wrap { transform: translateY(calc(var(--dir, 1) * -96px)); transition: transform .8s var(--glide); }
+    .stage .screen > .wrap { width: 100%; transition: transform .9s var(--glide), translate .5s var(--ease); }
+    .stage .screen > .wrap.tug { transition: transform .9s var(--glide), translate .14s ease-out; }
     /* The media shrinks to fit the window. */
     .stage .promo-frame { max-width: calc((var(--room) - 56px) * 16 / 9); margin: 0 auto; }
     .stage .preview .fit { width: 100%; max-width: calc((var(--room) - 150px) * 1.6); margin: 0 auto; }
@@ -205,24 +205,22 @@
     .stage.at-end footer { opacity: 1; pointer-events: auto; }
 
     /* How each section arrives */
-    /* One movement: the old section drifts away as the new one follows it in, on the same curve. */
-    @keyframes arrive { from { transform: translateY(calc(var(--dir, 1) * 96px)); } }
+    /* One movement: the old section drifts away as the new one follows it in, on the same curve (moved by shortlist-stage.js). */
     @keyframes rise { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 22px)); } }
     @keyframes grow { from { transform: scale(.93); } }
     @keyframes draw { from { transform: scaleX(0); } }
     @keyframes lock { from { transform: translateY(-4.5px); } }
     @keyframes drop { from { transform: translateY(-13px); } }
-    .stage.moved .on :is(.how h2, .step, .mark, .privacy h2, .paras p, .faq h2, .faq details, .download > *) { animation: rise .85s var(--ease) calc(.1s + var(--d, 0ms)) backwards; }
-    .stage.moved .screen.on > .wrap { animation: arrive .9s var(--glide) backwards; }
-    .stage.moved .on :is(.promo-frame, .fit) { animation: grow 1s var(--glide) backwards; }
+    .stage.moved :is(.on, .out) :is(.how h2, .step, .mark, .privacy h2, .paras p, .faq h2, .faq details, .download > *) { animation: rise .85s var(--ease) calc(.1s + var(--d, 0ms)) backwards; }
+    .stage.moved :is(.on, .out) :is(.promo-frame, .fit) { animation: grow 1s var(--glide) backwards; }
     /* How it works: 1, 2, 3 in turn, each under a line that draws itself. */
     .stage .how .step { border-top-color: transparent; position: relative; }
     .stage .how .step::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--rule-strong); transform-origin: left; }
-    .stage.moved .on .step::before { animation: draw 1s var(--ease) calc(.12s + var(--d, 0ms)) backwards; }
+    .stage.moved :is(.on, .out) .step::before { animation: draw 1s var(--ease) calc(.12s + var(--d, 0ms)) backwards; }
     .stage .step:nth-child(1) { --d: 80ms; } .stage .step:nth-child(2) { --d: 190ms; } .stage .step:nth-child(3) { --d: 300ms; }
     /* Privacy: the padlock closes. Download: the arrow drops into its tray. */
-    .stage.moved .on .shackle { animation: lock .4s var(--ease) .5s backwards; }
-    .stage.moved .on .drop { animation: drop .6s var(--ease) .35s backwards; }
+    .stage.moved :is(.on, .out) .shackle { animation: lock .4s var(--ease) .5s backwards; }
+    .stage.moved :is(.on, .out) .drop { animation: drop .6s var(--ease) .35s backwards; }
     .stage .privacy h2 { --d: 60ms; } .stage .paras p:nth-child(1) { --d: 130ms; } .stage .paras p:nth-child(2) { --d: 210ms; }
     .stage .faq details:nth-child(1) { --d: 60ms; } .stage .faq details:nth-child(2) { --d: 120ms; } .stage .faq details:nth-child(3) { --d: 180ms; } .stage .faq details:nth-child(4) { --d: 240ms; }
     .stage .download h2 { --d: 60ms; } .stage .download .row { --d: 130ms; } .stage .download .note { --d: 200ms; }

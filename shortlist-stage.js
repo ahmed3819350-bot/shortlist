@@ -14,7 +14,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
-    var last = screens.length - 1, now = 0, anchor = 0, since = 0, line = false, same = false, idle = 0, again = 0, frame = 0;
+    var last = screens.length - 1, now = 0, anchor = 0, since = 0, line = false, same = false, idle = 0, again = 0, gone = 0, frame = 0;
     root.style.setProperty('--steps', last);
 
     var on = function () { return root.classList.contains('stage'); };
@@ -30,19 +30,28 @@
 
     function pull(px) {
       var wrap = screens[now].querySelector('.wrap');
-      wrap.style.transition = px ? 'none' : 'translate .5s cubic-bezier(.22, 1, .36, 1)';
-      wrap.style.translate = px ? '0 ' + px.toFixed(2) + 'px' : '';
+      wrap.classList.toggle('tug', !!px);
+      wrap.style.translate = px ? '0 ' + px.toFixed(2) + 'px' : '0 0';
     }
     function show(n) {
       n = Math.max(0, Math.min(last, n));
       if (n === now) return;
       var from = screens[now], to = screens[n];
-      root.style.setProperty('--dir', n > now ? 1 : -1);
+      var dir = n > now ? 1 : -1, coming = to.querySelector('.wrap'), going = from.querySelector('.wrap');
       root.classList.add('moved');
-      screens.forEach(function (s) { s.classList.remove('on', 'out'); });
-      from.querySelector('.wrap').style.transition = ''; // hand its movement back to the stylesheet
-      from.classList.add('out'); to.classList.add('on');
-      var w = to.querySelector('.wrap'); w.style.transition = ''; w.style.translate = '';
+      from.classList.add('out'); from.classList.remove('on'); // together, or the pieces inside would start over
+      screens.forEach(function (s) { if (s !== to && s !== from) s.classList.remove('on', 'out'); });
+      // Out of sight: start on the side it comes from. Still fading out: turn round from where it is.
+      if (+getComputedStyle(to).opacity < .02) {
+        coming.style.transition = 'none'; coming.style.translate = '0 0'; coming.style.transform = 'translateY(' + dir * 96 + 'px)';
+        to.style.setProperty('--dir', dir); // the pieces inside follow the same way
+        void coming.offsetWidth;
+        coming.style.transition = '';
+      }
+      coming.style.transform = 'translateY(0)'; coming.style.translate = '0 0'; coming.classList.remove('tug');
+      going.style.transform = 'translateY(' + dir * -96 + 'px)'; going.classList.remove('tug');
+      to.classList.add('on'); to.classList.remove('out');
+      clearTimeout(gone); gone = setTimeout(function () { from.classList.remove('out'); }, 620); // its own animations may finish first
       root.classList.toggle('at-end', n === last);
       now = n; since = performance.now(); line = true; same = true; tell();
     }
@@ -99,7 +108,7 @@
     var size = function () {
       var was = on();
       root.classList.toggle('stage', fits.matches);
-      if (on()) { settle(); if (!was) tell(); } else if (was) { document.dispatchEvent(new CustomEvent('stage', { detail: null })); screens[now].scrollIntoView({ behavior: 'instant' }); }
+      if (on()) { settle(); if (!was) tell(); } else if (was) { document.dispatchEvent(new CustomEvent('stage', { detail: null })); screens.forEach(function (s) { s.querySelector('.wrap').removeAttribute('style'); }); screens[now].scrollIntoView({ behavior: 'instant' }); }
       mark();
     };
     addEventListener('resize', size); fits.addEventListener('change', size);
