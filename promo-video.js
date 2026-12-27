@@ -8,7 +8,9 @@
   var PAUSE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11 M13 4.5v11"/></svg>';
   var PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z"/></svg>';
   var userPaused = false, visible = true;
-  var play = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
+  // The film opens on an empty page, so when it cannot play by itself it rests on its headline instead.
+  var still = function () { if (video.currentTime < 1) video.currentTime = 3.7; };
+  var play = function () { var p = video.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') still(); }); };
   function paint() {
     var paused = video.paused;
     btn.innerHTML = paused ? PLAY : PAUSE;
@@ -24,6 +26,7 @@
     userPaused = true;
     video.removeAttribute('autoplay');
     video.pause();
+    still();
   }
   if ('IntersectionObserver' in window) {
     // Below the first screen at load: play one frame now, so the decoder is ready before anyone scrolls.
