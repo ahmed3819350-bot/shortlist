@@ -12,7 +12,7 @@ all-MiniLM-L6-v2 sentence model, Apache License 2.0, the sentence-transformers p
 Jake's resume layout, MIT License, by Jake Gutierrez, based on sb2nov/resume
 IBM Plex Mono, SIL Open Font License 1.1: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 Newsreader, SIL Open Font License 1.1: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
-Public Sans, SIL Open Font License 1.1: Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
+Inter, SIL Open Font License 1.1: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 
 ================ MIT License ================

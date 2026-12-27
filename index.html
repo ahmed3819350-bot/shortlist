@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="noarchive, noai, noimageai" />
   <meta name="tdm-reservation" content="1" />
-  <meta name="description" content="Shortlist builds a tailored CV and cover letter for every job, from the CV you already have. Free for Windows, works offline." />
+  <meta name="description" content="Shortlist builds a tailored CV and cover letter for every job, from the CV you already have, and never makes anything up. Free for Windows, works offline." />
   <title>Shortlist: tailored CVs and cover letters for Windows</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231D5C63'/%3E%3Crect x='22' y='28' width='56' height='11' rx='1' fill='%23fff'/%3E%3Crect x='22' y='44.5' width='40' height='11' rx='1' fill='%23fff'/%3E%3Crect x='22' y='61' width='22' height='11' rx='1' fill='%23fff'/%3E%3C/svg%3E" />
   <script src="shortlist-theme.js"></script>
@@ -17,16 +17,19 @@
   <script src="shortlist-slides.js"></script>
   <script src="promo-video.js" defer></script>
   <script src="faq.js" defer></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    @font-face { font-family: 'Newsreader'; src: url('assets/fonts/Newsreader-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: 'Newsreader'; src: url('assets/fonts/Newsreader-latin-italic.woff2') format('woff2'); font-weight: 200 800; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: 'IBM Plex Mono'; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
     :root {
       --bg: #F3F0E8; --surface: #FBFAF6; --surface2: #ECE8DE; --line: #D6D0C3;
       --text: #1B1A17; --body: #3A3732; --muted: #5C574D;
       --accent: #1D5C63; --accent-h: #174A50; --accent-p: #113A3F; --accentsoft: #DDEBEC; --onaccent: #FFFFFF;
       --pagebg: #E3DED3; --rule-strong: #1B1A17;
-      --head: 'Newsreader', Georgia, serif; --ui: 'Public Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', Consolas, monospace;
+      --head: 'Newsreader', Georgia, serif; --ui: 'Inter', system-ui, sans-serif; --mono: 'IBM Plex Mono', Consolas, monospace;
     }
     :root[data-theme="dark"] {
       --bg: #1A1917; --surface: #22211E; --surface2: #2C2A26; --line: #3D3A34;
@@ -64,7 +67,7 @@
     header nav a.link { color: var(--muted); text-decoration: none; }
     header nav a.link:hover { color: var(--text); }
     /* The logo's teal in both themes, white text */
-    .btn-nav { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 1px solid #1D5C63; border-radius: 999px; background: #1D5C63; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .12s; }
+    .btn-nav { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border: 1px solid #1D5C63; border-radius: 999px; background: #1D5C63; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .12s; }
     .btn-nav:hover { background: #174A50; border-color: #174A50; color: #FFFFFF; }
 
     /* Theme switch: the app's sun/moon pill */
@@ -77,7 +80,7 @@
     .theme-switch svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
     /* Primary download button */
-    .btn-primary { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .12s; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .12s; }
     .btn-primary:hover { background: var(--accent-h); color: var(--onaccent); }
     .btn-primary:active { background: var(--accent-p); }
     .btn-primary svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -118,7 +121,7 @@
     .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
     .slide.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-    .tabs button { position: relative; height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 13px var(--ui); cursor: pointer; overflow: hidden; transition: background-color .12s, color .12s; }
+    .tabs button { position: relative; height: 32px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 13px var(--ui); cursor: pointer; overflow: hidden; transition: background-color .12s, color .12s; }
     .tabs button:hover { background: var(--surface2); color: var(--text); }
     .tabs button[aria-selected="true"] { color: var(--text); border-color: var(--text); }
     .tabs button[aria-selected="true"]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; animation: tab-run var(--slide-ms, 6000ms) linear forwards; }
@@ -146,6 +149,20 @@
     .version { font-family: var(--mono); font-size: 13px; color: var(--muted); }
     .download .note { max-width: 640px; }
     .download .row { justify-content: center; flex-wrap: wrap; }
+
+    /* The Windows warning, drawn small, with the button to press marked */
+    .warn { width: min(640px, 100%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .warn h3 { font-family: var(--head); font-size: 22px; font-weight: 500; line-height: 1.25; }
+    .warn > p { font-size: 15px; color: var(--body); text-wrap: balance; }
+    .warn-steps { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: min(520px, 100%); margin-top: 8px; font-size: 15px; color: var(--text); }
+    .warn-steps li { display: flex; flex-direction: column; gap: 10px; }
+    .mini { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; height: 128px; padding: 14px 16px; border-radius: 6px; background: #1F5A9E; color: #fff; text-align: left; }
+    .mini b { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .mini i { width: 88%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .38); } .mini i.short { width: 56%; }
+    .mini u, .mini em { font-size: 13px; font-style: normal; outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
+    .mini u { margin-top: 6px; } .mini em { margin: auto 0 0 auto; padding: 3px 12px; background: rgba(255, 255, 255, .2); }
+    .warn details { margin-top: 6px; font-size: 14px; color: var(--muted); } .warn summary { cursor: pointer; } .warn summary:hover { color: var(--accent); }
+    .warn details p { margin-top: 8px; } .warn code { font-family: var(--mono); font-size: 13px; color: var(--text); overflow-wrap: anywhere; user-select: all; }
 
     /* FAQ */
     .faq { display: flex; flex-direction: column; gap: 40px; padding: 72px 32px; }
@@ -227,9 +244,12 @@
     .stage .faq details:nth-child(1) { --d: 60ms; } .stage .faq details:nth-child(2) { --d: 120ms; } .stage .faq details:nth-child(3) { --d: 180ms; } .stage .faq details:nth-child(4) { --d: 240ms; } .stage .faq details:nth-child(5) { --d: 300ms; }
     .stage .download h2 { --d: 60ms; } .stage .download .row { --d: 130ms; } .stage .download .note { --d: 200ms; }
 
+    /* A short window keeps the words and drops the small pictures. */
+    @media (max-height: 860px) { .stage .download { gap: 18px; padding-top: 20px; padding-bottom: 20px; } .stage .download > .mark { display: none; } .stage .mini { height: 104px; } }
+    @media (max-height: 720px) { .stage .mini { display: none; } .stage .download h2 { font-size: 36px; } }
     @media (max-width: 720px) {
       header nav a.link { display: none; }
-      header nav { gap: 10px; } header.top .wrap { gap: 12px; } .brand { font-size: 26px; gap: 10px; } .brand svg { width: 32px; height: 32px; } .btn-nav { padding: 0 16px; }
+      header nav { gap: 10px; } header.top .wrap { gap: 12px; } .brand { font-size: 26px; gap: 10px; } .brand svg { width: 32px; height: 32px; } .btn-nav { padding: 0 22px; }
       header.top .wrap, .hero, .promo, .preview, .how, .privacy, .faq, .download, footer .wrap { padding-left: 20px; padding-right: 20px; }
       .faq-cols { grid-template-columns: minmax(0, 1fr); }
       .faq-cols .faq-list + .faq-list { border-top: 0; }
@@ -263,13 +283,13 @@
     <div class="screen on" id="top">
     <div class="wrap hero">
       <h1>A tailored CV and cover letter for every job, built from the one you already have.</h1>
-      <p class="lead">Import your master CV once: the long version, with everything you have done. Paste a job posting. Shortlist picks your most relevant experience, shows you why, and saves both documents as PDFs.</p>
+      <p class="lead">It never makes anything up. Import your full CV once, paste a job posting, and Shortlist picks your most relevant experience, shows you why, and saves both documents as PDFs.</p>
       <div class="row">
         <a class="btn-primary" data-download href="https://github.com/ahmed3819350-bot/shortlist/releases/latest" rel="noopener">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5 M6 8.5l4 4 4-4 M3 13v4h14v-4"/></svg>
           Download for Windows
         </a>
-        <span class="note">Windows 10 and 11 · 64-bit · Works offline</span>
+        <span class="note">Windows 10 and 11, 64-bit. Works offline.</span>
       </div>
     </div>
     <a class="next" href="#tour" aria-label="See the video tour"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11.5M5.5 11l4.5 4.5 4.5-4.5"/></svg></a>
@@ -339,8 +359,9 @@
           <h2>Your CV never leaves your computer.</h2>
         </div>
         <div class="paras">
-          <p>Shortlist works offline. There is no account, no upload and no cloud. Your CV, your documents and everything it learns stay on your computer.</p>
+          <p>Shortlist works offline. There is no account, no upload and no cloud. Turn your Wi-Fi off and it still works.</p>
           <p>It only uses experience you have written. If the job asks for a skill you don't have, Shortlist tells you rather than claiming it.</p>
+          <p>It is made by one person: Ahmad Adil, a mechanical engineer.</p>
         </div>
       </div>
     </section>
@@ -353,7 +374,7 @@
         <details><summary>Do I need to know LaTeX?</summary><p>No. Import your CV as a PDF or a Word file and Shortlist handles the rest. It also saves each document's LaTeX source, in case you ever want to edit it by hand.</p></details>
         <details><summary>Does Shortlist use AI?</summary><p>A small one, for matching only. A 23 MB language model inside the app compares the meaning of your projects with the posting, alongside fixed rules. It runs on your computer, needs no internet, and cannot write or change a word of your CV. Shortlist shows why it chose each project, and one click swaps in another.</p></details>
         <details><summary>I don't have a master CV. Can I still use it?</summary><p>Yes. Build one in Shortlist, step by step, or fill in its Word template and import it. Either way, Shortlist picks the best parts for each job.</p></details>
-        <details><summary>Why does Shortlist keep the job posting?</summary><p>Postings are often taken down once applications close, and the copy you applied to is easy to lose. Shortlist keeps it with each application, so when an interview comes up you can reread exactly what the employer asked for, alongside the CV and letter you sent and an interview prep sheet.</p></details>
+        <details><summary>Why does Shortlist keep the job posting?</summary><p>Postings are often taken down once applications close, and the copy you applied to is easy to lose. Shortlist keeps it with each application, so when an interview comes up you can reread exactly what the employer asked for, alongside the CV and letter you sent.</p></details>
       </div>
       <div class="faq-list">
         <details><summary>Will it add skills I don't have?</summary><p>Never. It only chooses and orders what is already in your master CV. When a job asks for something your CV does not show, Shortlist tells you so.</p></details>
@@ -375,9 +396,18 @@
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5 M6 8.5l4 4 4-4 M3 13v4h14v-4"/></svg>
           Download Shortlist-Setup.exe
         </a>
-        <span class="version" data-version>Version 0.4.0 · 144 MB</span>
+        <span class="version" data-version>Version 0.4.0, 144 MB</span>
       </div>
-      <p class="note">Windows may show a SmartScreen notice the first time you run the installer. Choose "More info", then "Run anyway".</p>
+      <div class="warn">
+        <h3>Windows will warn you the first time</h3>
+        <p>Windows shows this for any app without a paid signing certificate, and Shortlist does not have one yet. It means Windows does not know the app yet, not that it found a virus.</p>
+        <ol class="warn-steps">
+          <li><span class="mini" aria-hidden="true"><b>Windows protected your PC</b><i></i><i class="short"></i><u>More info</u></span>Choose "More info".</li>
+          <li><span class="mini" aria-hidden="true"><b>Windows protected your PC</b><i></i><i class="short"></i><em>Run anyway</em></span>Choose "Run anyway".</li>
+        </ol>
+        <details><summary>Check that your download is the real one</summary>
+          <p>Open PowerShell in your Downloads folder and run <code>Get-FileHash Shortlist-Setup-0.4.0.exe</code>. The long code it prints must match this one: <code data-hash></code></p></details>
+      </div>
     </div>
     </section>
   </main>
