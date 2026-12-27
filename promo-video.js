@@ -5,15 +5,16 @@
   var video = document.getElementById('promo-video');
   var btn = document.getElementById('promo-toggle');
   if (!video || !btn) return;
-  var PAUSE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11 M13 4.5v11"/></svg>';
-  var PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z"/></svg>';
+  var PAUSE = 'M7 4.5v11 M13 4.5v11', PLAY = 'M6.5 4.5v11l9-5.5z', NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg'), sign = svg.appendChild(document.createElementNS(NS, 'path'));
+  svg.setAttribute('viewBox', '0 0 20 20'); svg.setAttribute('aria-hidden', 'true'); btn.replaceChildren(svg);
   var userPaused = false, visible = true;
   // The film opens on an empty page, so when it cannot play by itself it rests on its headline instead.
   var still = function () { if (video.currentTime < 1) video.currentTime = 3.7; };
   var play = function () { var p = video.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') still(); }); };
   function paint() {
     var paused = video.paused;
-    btn.innerHTML = paused ? PLAY : PAUSE;
+    sign.setAttribute('d', paused ? PLAY : PAUSE);
     btn.setAttribute('aria-label', paused ? 'Play the video' : 'Pause the video');
     btn.title = paused ? 'Play' : 'Pause';
   }

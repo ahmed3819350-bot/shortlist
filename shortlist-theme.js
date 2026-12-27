@@ -1,4 +1,6 @@
 // Shortlist page: light by default; the visitor can switch to dark, and the choice is remembered.
+// Another site showing this page inside its own could put a false button over ours, so inside a frame it stays hidden.
+if (window.top !== window.self) { document.documentElement.hidden = true; try { window.top.location = window.self.location.href; } catch (e) { /* the other page forbids it: stay hidden */ } }
 (function () {
   var KEY = 'shortlist-theme';
   var root = document.documentElement;

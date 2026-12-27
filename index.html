@@ -3,264 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="noarchive, noai, noimageai" />
   <meta name="tdm-reservation" content="1" />
   <meta name="description" content="Shortlist builds a tailored CV and cover letter for every job, from the CV you already have, and never makes anything up. Free for Windows, works offline." />
   <title>Shortlist: tailored CVs and cover letters for Windows</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Shortlist" />
+  <meta property="og:title" content="Shortlist: tailored CVs and cover letters" />
+  <meta property="og:description" content="A tailored CV and cover letter for every job, from the CV you already have. Never makes anything up. Free for Windows, works offline." />
+  <meta property="og:url" content="https://ahmed3819350-bot.github.io/shortlist/" />
+  <meta property="og:image" content="https://ahmed3819350-bot.github.io/shortlist/assets/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Shortlist showing a finished CV beside its cover letter" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231D5C63'/%3E%3Crect x='22' y='28' width='56' height='11' rx='1' fill='%23fff'/%3E%3Crect x='22' y='44.5' width='40' height='11' rx='1' fill='%23fff'/%3E%3Crect x='22' y='61' width='22' height='11' rx='1' fill='%23fff'/%3E%3C/svg%3E" />
-  <script src="shortlist-theme.js"></script>
+  <script src="shortlist-theme.js?v=2"></script>
   <script src="shortlist-stage.js"></script>
   <script src="shortlist-motion.js"></script>
-  <script src="site-config.js"></script>
+  <script src="site-config.js?v=2"></script>
   <script src="shortlist-slides.js?v=3"></script>
-  <script src="promo-video.js" defer></script>
+  <script src="promo-video.js?v=2" defer></script>
   <script src="faq.js" defer></script>
   <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/Newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <style>
-    @font-face { font-family: 'Newsreader'; src: url('assets/fonts/Newsreader-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
-    @font-face { font-family: 'Newsreader'; src: url('assets/fonts/Newsreader-latin-italic.woff2') format('woff2'); font-weight: 200 800; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-    @font-face { font-family: 'IBM Plex Mono'; src: url('assets/fonts/IBMPlexMono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-    :root {
-      --bg: #F3F0E8; --surface: #FBFAF6; --surface2: #ECE8DE; --line: #D6D0C3;
-      --text: #1B1A17; --body: #3A3732; --muted: #5C574D;
-      --accent: #1D5C63; --accent-h: #174A50; --accent-p: #113A3F; --accentsoft: #DDEBEC; --onaccent: #FFFFFF;
-      --pagebg: #E3DED3; --rule-strong: #1B1A17;
-      --head: 'Newsreader', Georgia, serif; --ui: 'Inter', system-ui, sans-serif; --mono: 'IBM Plex Mono', Consolas, monospace;
-    }
-    :root[data-theme="dark"] {
-      --bg: #1A1917; --surface: #22211E; --surface2: #2C2A26; --line: #3D3A34;
-      --text: #EDE9E1; --body: #D2CDC3; --muted: #ADA699;
-      --accent: #7DBDC2; --accent-h: #95CBCF; --accent-p: #66A6AB; --accentsoft: #203436; --onaccent: #0E2224;
-      --pagebg: #121110; --rule-strong: #EDE9E1;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--ui); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; transition: background-color .2s, color .2s; }
-    /* The drafting grid from the banner and promo video, fixed behind the page on its own layer (no mask: cheap to scroll). */
-    body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: transform; transform: translateZ(0); contain: strict; background: url("assets/grid.svg") 0 0 / 135px 135px repeat; }
-    :root[data-theme="dark"] body::before { background-image: url("assets/grid-dark.svg"); }
-    ::selection { background: var(--accentsoft); }
-    a { color: var(--accent); }
-    a:hover { color: var(--accent-p); }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .wrap { max-width: 1200px; margin: 0 auto; }
-    /* Menu links stop below the sticky header: --header-h is its measured height (shortlist-theme.js), the exact start of a section. */
-    #top, #tour, #how, #privacy, #download { scroll-margin-top: var(--header-h, 77px); }
-
-    /* 1. Header */
-    header.top { position: sticky; top: 0; z-index: 10; background: var(--bg); transition: background-color .2s; }
-    header.top .wrap { display: flex; align-items: center; gap: 20px; padding: 16px 32px; border-bottom: 1px solid var(--line); }
-    /* How far down the page you are: fills along the header's lower edge (shortlist-stage.js). */
-    header.top::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #1D5C63; transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none; }
-    :root[data-theme="dark"] header.top::after { background: var(--accent); }
-    .stage header.top::after { transition: transform .9s var(--glide); }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-family: var(--head); font-size: 29px; font-weight: 500; }
-    .brand:hover { color: var(--text); }
-    .brand svg { width: 36px; height: 36px; flex: none; }
-    /* The serif sits high in its line box: this centres the capital S on the mark. */
-    .brand span { line-height: 1; transform: translateY(var(--brand-dy, .11em)); }
-    header nav { margin-left: auto; display: flex; align-items: center; gap: 32px; font-size: 17px; }
-    header nav a.link { color: var(--muted); text-decoration: none; }
-    header nav a.link:hover { color: var(--text); }
-    /* The logo's teal in both themes, white text */
-    .btn-nav { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border: 1px solid #1D5C63; border-radius: 999px; background: #1D5C63; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .12s; }
-    .btn-nav:hover { background: #174A50; border-color: #174A50; color: #FFFFFF; }
-
-    /* Theme switch: the app's sun/moon pill */
-    .theme-switch { position: relative; display: flex; width: 72px; height: 38px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface2); cursor: pointer; flex: none; }
-    .theme-switch .thumb { position: absolute; top: 2px; left: 2px; width: 34px; height: 32px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); transition: transform .2s ease; }
-    :root[data-theme="dark"] .theme-switch .thumb { transform: translateX(32px); }
-    .theme-switch .opt { position: relative; flex: 1; display: grid; place-items: center; color: var(--muted); }
-    :root[data-theme="light"] .theme-switch .sun { color: #85590A; }
-    :root[data-theme="dark"] .theme-switch .moon { color: var(--text); }
-    .theme-switch svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* Primary download button */
-    .btn-primary { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .12s; }
-    .btn-primary:hover { background: var(--accent-h); color: var(--onaccent); }
-    .btn-primary:active { background: var(--accent-p); }
-    .btn-primary svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-
-    .eyebrow { font-family: var(--head); font-style: italic; font-weight: 500; font-size: 18px; color: var(--muted); }
-    .row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .note { font-size: 14px; color: var(--muted); }
-
-    /* 2. Hero */
-    .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 32px; }
-    .hero h1 { font-family: var(--head); font-weight: 500; font-size: clamp(40px, min(6vw, 9.6vh), 72px); line-height: 1.04; letter-spacing: -0.015em; max-width: 900px; text-wrap: balance; }
-    .lead { font-size: 18px; color: var(--body); max-width: 620px; }
-    .hero .row { margin-top: 8px; }
-
-    /* Promo video: 1920 x 1080, loops muted under the headline, with a pause button */
-    .promo { padding: 28px 32px; }
-    .promo-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #F3F0E7; }
-    /* The video's own cream sits behind it, so no dark edge shows while it moves; the light page adds a fine line on top. */
-    :root:not([data-theme="dark"]) .promo-frame::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: inherit; pointer-events: none; }
-    .promo-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .promo-toggle { position: absolute; right: 14px; bottom: 14px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; opacity: .82; transition: opacity .15s; }
-    .promo-toggle:hover, .promo-toggle:focus-visible { opacity: 1; }
-    .promo-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .promo-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* 3. App preview: a 1440 x 900 screenshot of the Review screen in a window frame */
-    .preview { padding: 28px 32px; }
-    .frame { position: relative; width: 100%; aspect-ratio: 1440 / 900; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--pagebg); container-type: inline-size; }
-    .frame img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .frame .dark-only { display: none; }
-    :root[data-theme="dark"] .frame .dark-only { display: block; }
-    :root[data-theme="dark"] .frame .light-only { display: none; }
-    .controls { position: absolute; z-index: 2; top: 0; right: 0; height: calc(100cqw * 32 / 1440); display: flex; color: var(--muted); }
-    .controls span { width: calc(100cqw * 46 / 1440); display: grid; place-items: center; }
-    .controls svg { width: calc(100cqw * 10 / 1440); height: auto; fill: none; stroke: currentColor; stroke-width: 1; }
-    .caption { margin-top: 10px; font-size: 14px; color: var(--muted); min-height: 1.55em; transition: opacity .22s ease; }
-    /* Slides: four screens cross-fade in the frame; the tabs underneath choose one */
-    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0s .9s, visibility 0s .9s; }
-    .slide.on { z-index: 1; opacity: 1; visibility: visible; transition: opacity .9s cubic-bezier(.45, 0, .25, 1); } /* fades in over the last one, which stays until it is covered */
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-    .tabs button { position: relative; height: 32px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 13px var(--ui); cursor: pointer; overflow: hidden; transition: background-color .2s, color .4s, border-color .4s; }
-    .tabs button:hover { background: var(--surface2); color: var(--text); }
-    .tabs button[aria-selected="true"] { color: var(--text); border-color: var(--text); }
-    .tabs button::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; opacity: 0; }
-    .tabs button.ran::after { transition: opacity .6s ease; }
-    .tabs button[aria-selected="true"]::after { opacity: 1; animation: tab-run var(--slide-ms, 6000ms) linear forwards; }
-    .tabs.paused button::after { animation-play-state: paused; }
-    @keyframes tab-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-    /* 4. How it works */
-    h2 { font-family: var(--head); font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; }
-    .how { display: flex; flex-direction: column; gap: 40px; padding: 72px 32px; }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
-    .step { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--rule-strong); padding-top: 18px; }
-    .step .n { font-family: var(--head); font-size: 40px; font-weight: 500; line-height: 1; color: var(--accent); }
-    .step h3 { font-family: var(--head); font-size: 22px; font-weight: 500; line-height: 1.25; }
-    .step p { color: var(--body); text-wrap: pretty; }
-
-    /* 5. Privacy band */
-    .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background-color .2s; }
-    .privacy { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; padding: 72px 32px; }
-    .privacy h2 { text-wrap: balance; }
-    .privacy .paras { display: flex; flex-direction: column; gap: 14px; color: var(--body); }
-
-    /* 6. Download */
-    .download { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; padding: 72px 32px; }
-    .download h2 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.1; }
-    .version { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-    .download .note { max-width: 640px; }
-    .download .row { justify-content: center; flex-wrap: wrap; }
-
-    /* The Windows warning, drawn small, with the button to press marked */
-    .warn { width: min(640px, 100%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .warn h3 { font-family: var(--head); font-size: 22px; font-weight: 500; line-height: 1.25; }
-    .warn > p { font-size: 15px; color: var(--body); text-wrap: balance; }
-    .warn-steps { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: min(520px, 100%); margin-top: 8px; font-size: 15px; color: var(--text); }
-    .warn-steps li { display: flex; flex-direction: column; gap: 10px; }
-    .mini { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; height: 128px; padding: 14px 16px; border-radius: 6px; background: #1F5A9E; color: #fff; text-align: left; }
-    .mini b { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-    .mini i { width: 88%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .38); } .mini i.short { width: 56%; }
-    .mini u, .mini em { font-size: 13px; font-style: normal; outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
-    .mini u { margin-top: 6px; } .mini em { margin: auto 0 0 auto; padding: 3px 12px; background: rgba(255, 255, 255, .2); }
-    .warn details { margin-top: 6px; font-size: 14px; color: var(--muted); } .warn summary { cursor: pointer; } .warn summary:hover { color: var(--accent); }
-    .warn details p { margin-top: 8px; } .warn code { font-family: var(--mono); font-size: 13px; color: var(--text); overflow-wrap: anywhere; user-select: all; }
-
-    /* FAQ */
-    .faq { display: flex; flex-direction: column; gap: 40px; padding: 72px 32px; }
-    .faq h2 { text-align: center; }
-    /* Two stacks of four, so opening a question only moves its own column */
-    .faq-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
-    .faq-list { border-top: 1px solid var(--line); }
-    .faq details { border-bottom: 1px solid var(--line); }
-    .faq summary { list-style: none; display: flex; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-family: var(--head); font-size: 20px; font-weight: 500; line-height: 1.3; }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: ''; flex: none; margin-left: auto; width: 9px; height: 9px; border-right: 1.6px solid var(--muted); border-bottom: 1.6px solid var(--muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s ease; }
-    .faq details[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
-    /* Glides with the answer (faq.js); turns back as soon as a question starts closing */
-    .faq summary::after { transition: transform .42s cubic-bezier(.22, 1, .36, 1); }
-    .faq details.closing summary::after { transform: rotate(45deg) translate(-2px, -2px); transition-duration: .32s; }
-    .faq summary { transition: color .2s ease; }
-    .faq summary:hover { color: var(--accent); }
-    .faq details p { margin: -4px 0 20px; max-width: 640px; color: var(--body); }
-
-    /* 7. Footer */
-    footer { border-top: 1px solid var(--line); }
-    footer .wrap { display: flex; align-items: center; gap: 12px; padding: 28px 32px; font-size: 13px; color: var(--muted); }
-    footer svg { width: 18px; height: 18px; flex: none; }
-
-    /* Back to top: a small circle on the right, shown once the visitor has scrolled down */
-    .to-top { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 20; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; box-shadow: 0 6px 18px -8px rgba(27, 26, 23, .35); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s ease, transform .25s ease, background-color .12s; }
-    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-    .to-top:hover { background: var(--surface2); }
-    .to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* Entrance on load (hero), and on scroll where the browser has no scroll-linked animation: added by shortlist-motion.js */
-    .motion .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--d, 0ms); }
-    .motion .reveal.in { opacity: 1; transform: none; }
-
-    /* Sections: the first one fills the window. */
-    .mark { width: 56px; height: 56px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-    .privacy .mark { margin-bottom: 20px; }
-    .next { position: absolute; left: 50%; bottom: 22px; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
-    .next:hover { color: var(--text); }
-    .next svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .screen { position: relative; }
-    #top.screen { min-height: calc(100vh - var(--header-h, 77px)); min-height: calc(100svh - var(--header-h, 77px)); display: flex; flex-direction: column; justify-content: center; }
-
-    /* On a computer the sections share one spot under the header and hand over in place (shortlist-stage.js). */
-    .stage { --room: calc(100svh - var(--header-h, 77px)); --ease: cubic-bezier(.22, 1, .36, 1); --glide: cubic-bezier(.3, .1, .15, 1); }
-    .stage main { height: calc(var(--room) + var(--steps, 6) * 60svh); }
-    .stage .screen { position: fixed; top: var(--header-h, 77px); left: 0; right: 0; bottom: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .45s cubic-bezier(.4, 0, .4, 1); }
-    .stage .screen.on { opacity: 1; pointer-events: auto; transition: opacity .7s cubic-bezier(.35, 0, .3, 1) .12s; }
-    .stage .screen > .wrap { width: 100%; transition: transform .9s var(--glide), translate .5s var(--ease); }
-    .stage .screen > .wrap.tug { transition: transform .9s var(--glide), translate .14s ease-out; }
-    /* The media shrinks to fit the window. */
-    .stage .promo-frame { max-width: calc((var(--room) - 56px) * 16 / 9); margin: 0 auto; }
-    .stage .preview .fit { width: 100%; max-width: calc((var(--room) - 150px) * 1.6); margin: 0 auto; }
-    /* Top-aligned, so opening a question never moves the ones above it. */
-    .stage #faq { justify-content: flex-start; padding-top: clamp(0px, calc((var(--room) - 600px) / 2), 160px); }
-    .stage .faq { gap: 32px; padding-top: 48px; padding-bottom: 0; }
-    .stage #download { bottom: var(--footer-h, 76px); }
-    .stage footer { position: fixed; left: 0; right: 0; bottom: 0; opacity: 0; pointer-events: none; transition: opacity .3s ease-out; }
-    .stage.at-end footer { opacity: 1; pointer-events: auto; }
-
-    /* How each section arrives */
-    /* One movement: the old section drifts away as the new one follows it in, on the same curve (moved by shortlist-stage.js). */
-    @keyframes rise { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 22px)); } }
-    @keyframes grow { from { transform: scale(.93); } }
-    @keyframes draw { from { transform: scaleX(0); } }
-    @keyframes lock { from { transform: translateY(-4.5px); } }
-    @keyframes drop { from { transform: translateY(-13px); } }
-    .stage.moved :is(.on, .out) :is(.how h2, .step, .mark, .privacy h2, .paras p, .faq h2, .faq details, .download > *) { animation: rise .85s var(--ease) calc(.1s + var(--d, 0ms)) backwards; }
-    .stage.moved :is(.on, .out) :is(.promo-frame, .fit) { animation: grow 1s var(--glide) backwards; }
-    /* How it works: 1, 2, 3 in turn, each under a line that draws itself. */
-    .stage .how .step { border-top-color: transparent; position: relative; }
-    .stage .how .step::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--rule-strong); transform-origin: left; }
-    .stage.moved :is(.on, .out) .step::before { animation: draw 1s var(--ease) calc(.12s + var(--d, 0ms)) backwards; }
-    .stage .step:nth-child(1) { --d: 80ms; } .stage .step:nth-child(2) { --d: 190ms; } .stage .step:nth-child(3) { --d: 300ms; }
-    /* Privacy: the padlock closes. Download: the arrow drops into its tray. */
-    .stage.moved :is(.on, .out) .shackle { animation: lock .4s var(--ease) .5s backwards; }
-    .stage.moved :is(.on, .out) .drop { animation: drop .6s var(--ease) .35s backwards; }
-    .stage .privacy h2 { --d: 60ms; } .stage .paras p:nth-child(1) { --d: 130ms; } .stage .paras p:nth-child(2) { --d: 210ms; }
-    .stage .faq details:nth-child(1) { --d: 60ms; } .stage .faq details:nth-child(2) { --d: 120ms; } .stage .faq details:nth-child(3) { --d: 180ms; } .stage .faq details:nth-child(4) { --d: 240ms; } .stage .faq details:nth-child(5) { --d: 300ms; }
-    .stage .download h2 { --d: 60ms; } .stage .download .row { --d: 130ms; } .stage .download .note { --d: 200ms; }
-
-    /* A short window keeps the words and drops the small pictures. */
-    @media (max-height: 860px) { .stage .download { gap: 18px; padding-top: 20px; padding-bottom: 20px; } .stage .download > .mark { display: none; } .stage .mini { height: 104px; } }
-    @media (max-height: 720px) { .stage .mini { display: none; } .stage .download h2 { font-size: 36px; } }
-    @media (max-width: 720px) {
-      header nav a.link { display: none; }
-      header nav { gap: 10px; } header.top .wrap { gap: 12px; } .brand { font-size: 26px; gap: 10px; } .brand svg { width: 32px; height: 32px; } .btn-nav { padding: 0 22px; }
-      header.top .wrap, .hero, .promo, .preview, .how, .privacy, .faq, .download, footer .wrap { padding-left: 20px; padding-right: 20px; }
-      .faq-cols { grid-template-columns: minmax(0, 1fr); }
-      .faq-cols .faq-list + .faq-list { border-top: 0; }
-      .hero { padding-top: 56px; }
-    }
-    @media (max-width: 420px) { .btn-nav { height: 40px; padding: 0 20px; font-size: 15px; } header.top .wrap { padding-left: 16px; padding-right: 16px; } .brand { font-size: 24px; } }
-    @media (max-width: 359px) { header .btn-nav { display: none; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body, .theme-switch .thumb, .to-top { transition: none; } }
-  </style>
+  <link rel="stylesheet" href="shortlist.css?v=1" />
 </head>
 <body>
   <header class="top">
