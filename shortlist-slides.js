@@ -1,5 +1,6 @@
-// Shortlist page: the preview frame steps through four screens. The tabs pick one; it moves on
-// by itself every few seconds, pauses while the pointer or focus is on it, and stays put with reduced motion.
+// Shortlist page: the preview frame steps through four screens. The tabs pick one. The line under the chosen
+// tab is the only clock: when it reaches the end, the next screen fades in. It pauses while the pointer is on
+// the picture, during keyboard use and out of sight, and stays put with reduced motion.
 document.addEventListener('DOMContentLoaded', function () {
   var frame = document.getElementById('slides');
   if (!frame) return;
@@ -7,28 +8,45 @@ document.addEventListener('DOMContentLoaded', function () {
   var tabs = document.querySelectorAll('.tabs button');
   var bar = document.querySelector('.tabs');
   var caption = document.getElementById('slide-caption');
-  var MS = 6000, i = 0, timer = null, paused = false, seen = true;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  bar.style.setProperty('--slide-ms', MS + 'ms');
-  if (still) bar.classList.add('paused');
+  var i = 0, words = null, hold = {}; // hold: every reason to wait, by name
+  bar.style.setProperty('--slide-ms', '6000ms');
 
-  function go(n) {
-    i = (n + slides.length) % slides.length;
-    Array.prototype.forEach.call(slides, function (s, k) { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+  function wait(why, on) {
+    hold[why] = on;
+    bar.classList.toggle('paused', still || Object.keys(hold).some(function (k) { return hold[k]; }));
+  }
+  // The picture in use: light or dark, whichever the theme shows.
+  function picture(n) { return Array.prototype.filter.call(slides[n].querySelectorAll('img'), function (m) { return getComputedStyle(m).display !== 'none'; })[0]; }
+  function ready(n) {
+    var m = picture(n);
+    if (!m) return Promise.resolve();
+    m.loading = 'eager';
+    return Promise.race([m.decode().catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]);
+  }
+
+  function go(n, ran) {
+    n = (n + slides.length) % slides.length;
+    if (n === i) return;
     Array.prototype.forEach.call(tabs, function (t, k) {
-      t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1;
-      // Restart the progress line on the chosen tab.
-      if (k === i) { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; }
+      t.classList.toggle('ran', !!ran && k === i); // a line that reached the end fades out
+      t.setAttribute('aria-selected', String(k === n)); t.tabIndex = k === n ? 0 : -1;
     });
-    caption.textContent = slides[i].getAttribute('data-caption');
-    schedule();
+    i = n;
+    // The new screen fades in over the old one, once its picture can be drawn.
+    ready(n).then(function () {
+      if (n !== i) return;
+      Array.prototype.forEach.call(slides, function (s, k) { s.classList.toggle('on', k === n); s.setAttribute('aria-hidden', String(k !== n)); });
+      caption.style.opacity = still ? '' : '0';
+      clearTimeout(words);
+      words = setTimeout(function () { caption.textContent = slides[i].getAttribute('data-caption'); caption.style.opacity = ''; }, still ? 0 : 220);
+      ready((n + 1) % slides.length);
+    });
   }
-  function schedule() {
-    clearTimeout(timer);
-    if (!still && !paused && seen) timer = setTimeout(function () { go(i + 1); }, MS);
-  }
-  function pause(p) { paused = p; bar.classList.toggle('paused', p || still || !seen); if (p) clearTimeout(timer); else schedule(); }
 
+  bar.addEventListener('animationend', function (e) {
+    if (e.animationName === 'tab-run' && !still && e.target === tabs[i]) go(i + 1, true);
+  });
   Array.prototype.forEach.call(tabs, function (t, k) {
     t.addEventListener('click', function () { go(k); });
     t.addEventListener('keydown', function (e) {
@@ -36,22 +54,18 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault(); go(i + (e.key === 'ArrowRight' ? 1 : -1)); tabs[i].focus();
     });
   });
-  [frame, bar].forEach(function (el) {
-    el.addEventListener('mouseenter', function () { pause(true); });
-    el.addEventListener('mouseleave', function () { pause(false); });
-    el.addEventListener('focusin', function () { pause(true); });
-    el.addEventListener('focusout', function () { pause(false); });
-  });
-  var inWindow = true, section = null; // section: the one on show, where they share one spot (shortlist-stage.js)
-  function look() {
-    var was = seen;
-    seen = inWindow && (section === null || section === 'screens');
-    if (seen === was) return;
-    if (seen) { go(i); pause(paused); } else { pause(paused); clearTimeout(timer); }
-  }
+  frame.addEventListener('mouseenter', function () { wait('pointer', true); });
+  frame.addEventListener('mouseleave', function () { wait('pointer', false); });
+  bar.addEventListener('focusin', function (e) { wait('keyboard', e.target.matches(':focus-visible')); });
+  bar.addEventListener('focusout', function () { wait('keyboard', false); });
+
   // Off screen the carousel rests, so it costs nothing while the visitor reads the other sections.
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inWindow = e[0].isIntersecting; look(); }, { threshold: 0.2 }).observe(frame);
-  document.addEventListener('stage', function (e) { section = e.detail; look(); });
-  document.addEventListener('visibilitychange', function () { pause(document.hidden); });
-  go(0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    var seen = e[e.length - 1].isIntersecting;
+    wait('window', !seen);
+    if (seen) ready((i + 1) % slides.length);
+  }, { threshold: 0.2 }).observe(frame);
+  document.addEventListener('stage', function (e) { wait('section', e.detail !== null && e.detail !== 'screens'); }); // the section on show (shortlist-stage.js)
+  document.addEventListener('visibilitychange', function () { wait('tab', document.hidden); });
+  wait('tab', document.hidden);
 });

@@ -14,7 +14,7 @@
   <script src="shortlist-stage.js"></script>
   <script src="shortlist-motion.js"></script>
   <script src="site-config.js"></script>
-  <script src="shortlist-slides.js"></script>
+  <script src="shortlist-slides.js?v=3"></script>
   <script src="promo-video.js" defer></script>
   <script src="faq.js" defer></script>
   <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -113,18 +113,20 @@
     .frame .dark-only { display: none; }
     :root[data-theme="dark"] .frame .dark-only { display: block; }
     :root[data-theme="dark"] .frame .light-only { display: none; }
-    .controls { position: absolute; top: 0; right: 0; height: calc(100cqw * 32 / 1440); display: flex; color: var(--muted); }
+    .controls { position: absolute; z-index: 2; top: 0; right: 0; height: calc(100cqw * 32 / 1440); display: flex; color: var(--muted); }
     .controls span { width: calc(100cqw * 46 / 1440); display: grid; place-items: center; }
     .controls svg { width: calc(100cqw * 10 / 1440); height: auto; fill: none; stroke: currentColor; stroke-width: 1; }
-    .caption { margin-top: 10px; font-size: 14px; color: var(--muted); min-height: 1.55em; }
+    .caption { margin-top: 10px; font-size: 14px; color: var(--muted); min-height: 1.55em; transition: opacity .22s ease; }
     /* Slides: four screens cross-fade in the frame; the tabs underneath choose one */
-    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
-    .slide.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0s .9s, visibility 0s .9s; }
+    .slide.on { z-index: 1; opacity: 1; visibility: visible; transition: opacity .9s cubic-bezier(.45, 0, .25, 1); } /* fades in over the last one, which stays until it is covered */
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-    .tabs button { position: relative; height: 32px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 13px var(--ui); cursor: pointer; overflow: hidden; transition: background-color .12s, color .12s; }
+    .tabs button { position: relative; height: 32px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 13px var(--ui); cursor: pointer; overflow: hidden; transition: background-color .2s, color .4s, border-color .4s; }
     .tabs button:hover { background: var(--surface2); color: var(--text); }
     .tabs button[aria-selected="true"] { color: var(--text); border-color: var(--text); }
-    .tabs button[aria-selected="true"]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; animation: tab-run var(--slide-ms, 6000ms) linear forwards; }
+    .tabs button::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; opacity: 0; }
+    .tabs button.ran::after { transition: opacity .6s ease; }
+    .tabs button[aria-selected="true"]::after { opacity: 1; animation: tab-run var(--slide-ms, 6000ms) linear forwards; }
     .tabs.paused button::after { animation-play-state: paused; }
     @keyframes tab-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -362,7 +364,6 @@
         <div class="paras">
           <p>Shortlist works offline. There is no account, no upload and no cloud. Turn your Wi-Fi off and it still works.</p>
           <p>It only uses experience you have written. If the job asks for a skill you don't have, Shortlist tells you rather than claiming it.</p>
-          <p>It is made by one person: Ahmad Adil, a mechanical engineer.</p>
         </div>
       </div>
     </section>
