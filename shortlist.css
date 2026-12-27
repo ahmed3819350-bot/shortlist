@@ -28,7 +28,7 @@ a:hover { color: var(--accent-p); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1200px; margin: 0 auto; }
 /* Menu links stop below the sticky header: --header-h is its measured height (shortlist-theme.js), the exact start of a section. */
-#top, #tour, #how, #privacy, #download { scroll-margin-top: var(--header-h, 77px); }
+#top, #tour, #screens, #how, #download { scroll-margin-top: var(--header-h, 77px); }
 
 /* 1. Header */
 header.top { position: sticky; top: 0; z-index: 10; background: var(--bg); transition: background-color .2s; }
@@ -68,11 +68,40 @@ header nav a.link:hover { color: var(--text); }
 .row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .note { font-size: 14px; color: var(--muted); }
 
-/* 2. Hero */
-.hero { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 32px; }
-.hero h1 { font-family: var(--head); font-weight: 500; font-size: clamp(40px, min(6vw, 9.6vh), 72px); line-height: 1.04; letter-spacing: -0.015em; max-width: 900px; text-wrap: balance; }
-.lead { font-size: 18px; color: var(--body); max-width: 620px; }
+/* 2. Hero: the words on the left; on the right the two pages, and Sam (shortlist-sam.js) */
+#top { overflow: clip; }
+.hero { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 38vw, 470px); align-items: center; gap: clamp(28px, 5vw, 72px); padding: 40px 32px 56px; }
+.hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.hero h1 { font-family: var(--head); font-weight: 500; font-size: clamp(38px, min(4.7vw, 8.4vh), 62px); line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--body); max-width: 560px; text-wrap: pretty; }
 .hero .row { margin-top: 8px; }
+.hero-art { position: relative; justify-self: end; width: min(100%, calc((100svh - var(--header-h, 77px) - 130px) * .84)); aspect-ratio: .84; }
+.hero-pages { position: absolute; inset: 0; display: block; width: 100%; border: 0; background: none; cursor: pointer; }
+.hero-pages:focus-visible { outline-offset: 6px; border-radius: 12px; }
+.sheet { position: absolute; display: block; border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgba(27, 26, 23, .14), 0 22px 44px -24px rgba(27, 26, 23, .45); transition: transform .7s cubic-bezier(.22, 1, .36, 1), filter .5s ease; }
+.cv-sheet { left: 12%; top: 5%; width: 76%; z-index: 2; transform: rotate(-2.2deg); }
+.cv-sheet img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.letter-sheet { left: 25%; top: 1%; width: 74%; height: auto; z-index: 1; transform: rotate(4.5deg); }
+.hero-pages:hover .letter-sheet { transform: translateX(1.5%) rotate(6deg); }
+.letter .letter-sheet { z-index: 2; animation: to-front .7s cubic-bezier(.22, 1, .36, 1); }
+.letter .cv-sheet { z-index: 1; animation: to-back .7s cubic-bezier(.22, 1, .36, 1); }
+.hero-pages:not(.letter) .letter-sheet { animation: to-back .7s cubic-bezier(.22, 1, .36, 1); }
+.hero-pages.letter:hover .letter-sheet { transform: rotate(4.5deg); }
+@keyframes to-front { from { z-index: 1; } 45% { z-index: 1; translate: 9% 0; } 46% { z-index: 2; } }
+@keyframes to-back { 45% { translate: -5% 0; } }
+:root[data-theme="dark"] .sheet { filter: brightness(.93); box-shadow: 0 22px 44px -24px #000; }
+/* Sam's red pen */
+.cv-sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cv-sheet path { fill: none; stroke: #C1272D; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.marked path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .5s cubic-bezier(.4, 0, .3, 1), opacity 0s; }
+.marked path:nth-child(2) { transition-delay: .55s; } .marked path:nth-child(3) { transition-delay: 1s; } .marked path:nth-child(4) { transition-delay: 1.5s; } .marked path:nth-child(5) { transition-delay: 1.9s; }
+.hero-sam { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero-touch { position: absolute; left: 0; bottom: 0; z-index: 4; width: 25%; height: 27%; cursor: pointer; }
+@media (max-width: 899px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero h1 { font-size: clamp(38px, 8vw, 60px); }
+  .hero-art { justify-self: center; width: min(100%, 420px); }
+}
 
 /* Promo video: 1920 x 1080, loops muted under the headline, with a pause button */
 .promo { padding: 28px 32px; }
@@ -107,24 +136,57 @@ header nav a.link:hover { color: var(--text); }
 .tabs button.ran::after { transition: opacity .6s ease; }
 .tabs button[aria-selected="true"]::after { opacity: 1; animation: tab-run var(--slide-ms, 6000ms) linear forwards; }
 .tabs.paused button::after { animation-play-state: paused; }
+/* The app itself, in place of the pictures (shortlist-live.js) */
+.live { position: absolute; left: 0; top: 0; z-index: 2; border: 0; background: var(--bg); transform-origin: 0 0; opacity: 0; pointer-events: none; }
+.is-live .live { opacity: 1; pointer-events: inherit; /* none while its section is hidden */ transition: opacity .6s ease; }
+.cover { position: absolute; inset: 0; z-index: 3; }
+.is-live .controls { z-index: 4; height: calc(36px * var(--k, 1)); pointer-events: none; }
+.tabs.no-clock button[aria-selected="true"]::after { animation: none; }
 @keyframes tab-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* 4. How it works */
+/* 4. How it works: three stages, seven steps. The numbers and the chosen row look the way they do in the app's own menu. */
 h2 { font-family: var(--head); font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; }
-.how { display: flex; flex-direction: column; gap: 40px; padding: 72px 32px; }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
-.step { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--rule-strong); padding-top: 18px; }
-.step .n { font-family: var(--head); font-size: 40px; font-weight: 500; line-height: 1; color: var(--accent); }
-.step h3 { font-family: var(--head); font-size: 22px; font-weight: 500; line-height: 1.25; }
-.step p { color: var(--body); text-wrap: pretty; }
+.how { display: flex; flex-direction: column; gap: 32px; padding: 72px 32px; }
+.how-path h3 { font-family: var(--head); font-size: 24px; font-weight: 500; line-height: 1.25; margin: 48px 0 18px; padding-top: 18px; border-top: 1px solid var(--rule-strong); }
+.how-path h3:first-child { margin-top: 0; }
+.how-path ol { list-style: none; display: grid; gap: 40px; }
+.how-step h4 { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.how-step .n { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--onaccent); font-size: 14px; font-weight: 600; }
+.how-panel { display: flex; flex-direction: column-reverse; gap: 16px; margin: 10px 0 0 40px; }
+.how-pic { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg); }
+.how-pic[hidden] { display: none; }
+.how-pic img { display: block; width: 100%; height: auto; }
+.how-pic .dark-only { display: none; }
+:root[data-theme="dark"] .how-pic .dark-only { display: block; } :root[data-theme="dark"] .how-pic .light-only { display: none; }
+.how-words { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: var(--body); }
+.how-words p, .how-words li { max-width: 66ch; text-wrap: pretty; }
+.how-words ul { list-style: none; display: grid; gap: 7px; }
+.how-words li { position: relative; padding-left: 20px; }
+.how-words li::before { content: ''; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; background: var(--accent); }
+.how-next { display: none; }
+/* On a computer: the list on the left, the chosen step on the right. */
+.how-path.chosen { position: relative; min-height: min(580px, calc(var(--room, 760px) - 190px)); --list: clamp(300px, 31vw, 372px); }
+.chosen h3 { width: var(--list); margin: 16px 0 6px; padding: 0; border: 0; font-size: 20px; }
+.chosen ol { width: var(--list); gap: 2px; }
+.chosen h4 { display: block; margin-left: -8px; }
+.chosen h4 button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 16px 6px 8px; border: 0; border-radius: 999px; background: none; color: var(--text); font: 500 16px/1.3 var(--ui); text-align: left; cursor: pointer; transition: background-color .2s; }
+.chosen h4 button:hover { background: var(--surface2); }
+.chosen .on h4 button { background: var(--accentsoft); font-weight: 600; }
+.chosen .n { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); color: var(--muted); transition: background-color .25s, color .25s, box-shadow .25s; }
+.chosen .done .n { background: var(--accentsoft); box-shadow: none; color: var(--accent); }
+.chosen .on .n { background: var(--accent); box-shadow: none; color: var(--onaccent); }
+.chosen .how-panel { position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--list) + 56px); margin: 0; flex-direction: column; gap: 18px; visibility: hidden; opacity: 0; transition: opacity .3s ease, visibility 0s .3s; }
+.chosen .on .how-panel { visibility: visible; opacity: 1; transition: opacity .45s ease; }
+.chosen .how-pic { flex: 1 1 0; min-height: 130px; }
+.chosen .how-pic img { height: 100%; object-fit: cover; object-position: 0 0; }
+.chosen .how-words { flex: none; min-height: 190px; }
+.chosen .how-next { display: inline-flex; align-items: center; min-height: 36px; margin-top: auto; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: 600 14px var(--ui); cursor: pointer; transition: background-color .15s; }
+.chosen .how-next:hover { background: var(--surface2); }
+.stage .how { gap: 24px; padding-top: 24px; padding-bottom: 24px; }
+@media (min-height: 800px) { .chosen h3 { margin-top: 26px; } .chosen h4 button { min-height: 50px; } }
+@media (max-height: 720px) { .stage .how { gap: 14px; padding-top: 12px; padding-bottom: 12px; } .stage .how h2 { font-size: 30px; } .chosen h3 { margin: 10px 0 2px; } .chosen h4 button { min-height: 40px; font-size: 15px; } .chosen .how-words { font-size: 15px; min-height: 160px; } }
 
-/* 5. Privacy band */
-.band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background-color .2s; }
-.privacy { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; padding: 72px 32px; }
-.privacy h2 { text-wrap: balance; }
-.privacy .paras { display: flex; flex-direction: column; gap: 14px; color: var(--body); }
-
-/* 6. Download */
+/* 5. Download */
 .download { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; padding: 72px 32px; }
 .download h2 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.1; }
 .version { font-family: var(--mono); font-size: 13px; color: var(--muted); }
@@ -163,10 +225,12 @@ h2 { font-family: var(--head); font-weight: 500; font-size: clamp(30px, 3.6vw, 4
 .faq summary:hover { color: var(--accent); }
 .faq details p { margin: -4px 0 20px; max-width: 640px; color: var(--body); }
 
-/* 7. Footer */
+/* 6. Footer */
 footer { border-top: 1px solid var(--line); }
 footer .wrap { display: flex; align-items: center; gap: 12px; padding: 28px 32px; font-size: 13px; color: var(--muted); }
 footer svg { width: 18px; height: 18px; flex: none; }
+footer .private { color: var(--text); }
+footer .private + span { margin-left: auto; }
 
 /* Back to top: a small circle on the right, shown once the visitor has scrolled down */
 .to-top { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 20; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; box-shadow: 0 6px 18px -8px rgba(27, 26, 23, .35); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s ease, transform .25s ease, background-color .12s; }
@@ -180,7 +244,6 @@ footer svg { width: 18px; height: 18px; flex: none; }
 
 /* Sections: the first one fills the window. */
 .mark { width: 56px; height: 56px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.privacy .mark { margin-bottom: 20px; }
 .next { position: absolute; left: 50%; bottom: 22px; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
 .next:hover { color: var(--text); }
 .next svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -196,7 +259,10 @@ footer svg { width: 18px; height: 18px; flex: none; }
 .stage .screen > .wrap.tug { transition: transform .9s var(--glide), translate .14s ease-out; }
 /* The media shrinks to fit the window. */
 .stage .promo-frame { max-width: calc((var(--room) - 56px) * 16 / 9); margin: 0 auto; }
-.stage .preview .fit { width: 100%; max-width: calc((var(--room) - 150px) * 1.6); margin: 0 auto; }
+.stage .preview { padding-top: 16px; padding-bottom: 16px; }
+.stage .preview .fit { width: 100%; max-width: calc((var(--room) - 122px) * 2.05); margin: 0 auto; }
+.stage .frame { max-height: calc(var(--room) - 122px); } /* a short window makes it wider, not smaller */
+.stage .frame img { object-fit: cover; object-position: 0 0; }
 /* Top-aligned, so opening a question never moves the ones above it. */
 .stage #faq { justify-content: flex-start; padding-top: clamp(0px, calc((var(--room) - 600px) / 2), 160px); }
 .stage .faq { gap: 32px; padding-top: 48px; padding-bottom: 0; }
@@ -208,20 +274,13 @@ footer svg { width: 18px; height: 18px; flex: none; }
 /* One movement: the old section drifts away as the new one follows it in, on the same curve (moved by shortlist-stage.js). */
 @keyframes rise { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 22px)); } }
 @keyframes grow { from { transform: scale(.93); } }
-@keyframes draw { from { transform: scaleX(0); } }
-@keyframes lock { from { transform: translateY(-4.5px); } }
 @keyframes drop { from { transform: translateY(-13px); } }
-.stage.moved :is(.on, .out) :is(.how h2, .step, .mark, .privacy h2, .paras p, .faq h2, .faq details, .download > *) { animation: rise .85s var(--ease) calc(.1s + var(--d, 0ms)) backwards; }
+.stage.moved :is(.on, .out) :is(.how h2, .how h3, .how-step h4, .how-panel, .mark, .faq h2, .faq details, .download > *) { animation: rise .85s var(--ease) calc(.1s + var(--d, 0ms)) backwards; }
 .stage.moved :is(.on, .out) :is(.promo-frame, .fit) { animation: grow 1s var(--glide) backwards; }
-/* How it works: 1, 2, 3 in turn, each under a line that draws itself. */
-.stage .how .step { border-top-color: transparent; position: relative; }
-.stage .how .step::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--rule-strong); transform-origin: left; }
-.stage.moved :is(.on, .out) .step::before { animation: draw 1s var(--ease) calc(.12s + var(--d, 0ms)) backwards; }
-.stage .step:nth-child(1) { --d: 80ms; } .stage .step:nth-child(2) { --d: 190ms; } .stage .step:nth-child(3) { --d: 300ms; }
-/* Privacy: the padlock closes. Download: the arrow drops into its tray. */
-.stage.moved :is(.on, .out) .shackle { animation: lock .4s var(--ease) .5s backwards; }
+/* How it works: down the list in turn. */
+.stage .how-path ol:nth-of-type(1) { --d: 60ms; } .stage .how-path ol:nth-of-type(2) { --d: 140ms; } .stage .how-path ol:nth-of-type(3) { --d: 220ms; }
+/* Download: the arrow drops into its tray. */
 .stage.moved :is(.on, .out) .drop { animation: drop .6s var(--ease) .35s backwards; }
-.stage .privacy h2 { --d: 60ms; } .stage .paras p:nth-child(1) { --d: 130ms; } .stage .paras p:nth-child(2) { --d: 210ms; }
 .stage .faq details:nth-child(1) { --d: 60ms; } .stage .faq details:nth-child(2) { --d: 120ms; } .stage .faq details:nth-child(3) { --d: 180ms; } .stage .faq details:nth-child(4) { --d: 240ms; } .stage .faq details:nth-child(5) { --d: 300ms; }
 .stage .download h2 { --d: 60ms; } .stage .download .row { --d: 130ms; } .stage .download .note { --d: 200ms; }
 
@@ -231,11 +290,70 @@ footer svg { width: 18px; height: 18px; flex: none; }
 @media (max-width: 720px) {
   header nav a.link { display: none; }
   header nav { gap: 10px; } header.top .wrap { gap: 12px; } .brand { font-size: 26px; gap: 10px; } .brand svg { width: 32px; height: 32px; } .btn-nav { padding: 0 22px; }
-  header.top .wrap, .hero, .promo, .preview, .how, .privacy, .faq, .download, footer .wrap { padding-left: 20px; padding-right: 20px; }
+  header.top .wrap, .hero, .promo, .preview, .how, .faq, .download, footer .wrap { padding-left: 20px; padding-right: 20px; }
   .faq-cols { grid-template-columns: minmax(0, 1fr); }
   .faq-cols .faq-list + .faq-list { border-top: 0; }
-  .hero { padding-top: 56px; }
+  .hero { padding-top: 48px; }
+  footer .wrap { flex-wrap: wrap; } footer .wrap span { flex: 1 1 100%; margin-left: 0 !important; } footer svg { order: 1; } footer .private + span { order: 2; flex: 1; }
 }
 @media (max-width: 420px) { .btn-nav { height: 40px; padding: 0 20px; font-size: 15px; } header.top .wrap { padding-left: 16px; padding-right: 16px; } .brand { font-size: 24px; } }
 @media (max-width: 359px) { header .btn-nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body, .theme-switch .thumb, .to-top { transition: none; } }
+
+/* Sam: the app's own colours and lines */
+:root { --sam-ink: #1B1A17; --sam-limb: #1B1A17; --sam-edge: #1B1A17; --sam-halo: transparent; --sam-paper: #FFFEFB; --sam-shade: #DCD5C6; --sam-line: #C9C1B0; --sam-teal: #1D5C63; --sam-teal2: #2C7A82; --sam-soft: #9CC4C8; --sam-floor: #1B1A1722; --sam-wood: #C9B797; --sam-blush: #E9D6BD; --sam-glow: #F8F0DC; --sam-pillow: #EFEADF; --sam-seam: #FFFEFB88; }
+:root[data-theme="dark"] { --sam-limb: #EDE8DC; --sam-edge: #0E0D0C; --sam-halo: #0E0D0C; --sam-teal: #2C7A82; --sam-teal2: #58A5AC; --sam-floor: #0007; }
+.sam { stroke-linecap: round; stroke-linejoin: round; }
+.sam .halo { fill: none; stroke: var(--sam-halo); }
+.sam .limb { fill: none; stroke: var(--sam-limb); }
+.sam .hand { fill: var(--sam-limb); }
+.sam .shoe { fill: var(--sam-teal); stroke: var(--sam-limb); stroke-width: 1.4; }
+.sam .paper { fill: var(--sam-paper); stroke: var(--sam-edge); stroke-width: 2.6; }
+.sam .fold { fill: var(--sam-soft); stroke: var(--sam-edge); stroke-width: 2.2; }
+.sam .shade { fill: var(--sam-shade); }
+.sam .edge { fill: none; stroke: var(--sam-edge); stroke-width: 2.4; }
+.sam .bar { fill: none; stroke: var(--sam-line); stroke-width: 3.6; }
+.sam .tie, .sam .case, .sam .hat { fill: var(--sam-teal); }
+.sam .knot, .sam .pom { fill: var(--sam-teal2); }
+.sam .case, .sam .hat { stroke: var(--sam-edge); stroke-width: 2.2; }
+.sam .caseloop { fill: none; stroke: var(--sam-limb); stroke-width: 2.4; }
+.sam .caseline, .sam .hatline { fill: none; stroke: var(--sam-soft); stroke-width: 1.8; }
+.sam .eye, .sam .mouth { fill: var(--sam-ink); }
+.sam .glint { fill: #fff; }
+.sam .tongue { fill: var(--sam-soft); }
+.sam .ink { fill: none; stroke: var(--sam-ink); stroke-width: 2.5; }
+.sam .thin { stroke-width: 2; }
+.sam .brow { stroke-width: 2.7; }
+.sam .skin { fill: var(--sam-paper); }
+.sam .blush { fill: var(--sam-blush); }
+.sam .teeth { fill: #fff; }
+.sam .out { stroke: var(--sam-ink); stroke-width: 1.8; }
+.sam .hmm { fill: var(--sam-teal2); }
+.sam .glow { fill: var(--sam-glow); stroke: var(--sam-edge); stroke-width: 2.2; }
+.sam .rays { fill: none; stroke: var(--sam-teal2); stroke-width: 2.4; }
+.sam .cap { fill: none; stroke: var(--sam-limb); stroke-width: 2.6; }
+.sam .drop { fill: var(--sam-soft); }
+.sam .glass { fill: #F2FAFA; }
+.sam .rim { fill: none; stroke: var(--sam-teal); stroke-width: 3; }
+.sam .grip { fill: none; stroke: var(--sam-teal); stroke-width: 4.4; }
+.sam .shine { fill: none; stroke: #fff; stroke-width: 2; }
+.sam .penedge { fill: none; stroke: var(--sam-edge); stroke-width: 6.4; }
+.sam .pen { fill: none; stroke: var(--sam-teal2); stroke-width: 3.6; }
+.sam .red { stroke: #C1272D; }
+.sam .tickmark { fill: none; stroke: #C1272D; stroke-width: 4; }
+.sam .ball { fill: var(--sam-paper); stroke: var(--sam-edge); stroke-width: 1.8; }
+.sam .ballline { fill: none; stroke: var(--sam-line); stroke-width: 1.4; }
+.sam .wood { fill: var(--sam-wood); stroke: var(--sam-edge); stroke-width: 2.4; }
+.sam .pillow, .sam .sheet { fill: var(--sam-pillow); stroke: var(--sam-edge); stroke-width: 2.2; }
+.sam .band { fill: none; stroke: var(--sam-soft); stroke-width: 5; }
+.sam .patch { stroke: var(--sam-seam); stroke-width: 1.2; }
+.sam .q0 { fill: var(--sam-teal); }
+.sam .q1 { fill: var(--sam-soft); }
+.sam .q2 { fill: var(--sam-shade); }
+.sam-shadow ellipse { fill: var(--sam-floor); }
+.sam-extras text { font: italic 500 16px var(--head); fill: var(--sam-teal2); }
+.sam-extras .dot, .sam-extras .b1 { fill: var(--sam-teal2); }
+.sam-extras .bit { fill: var(--sam-teal); }
+.sam-extras .b1 { fill: var(--sam-soft); }
+.sam-extras .b2 { fill: var(--sam-limb); }
+.sam-extras .puff { fill: var(--line); }

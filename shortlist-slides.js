@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var bar = document.querySelector('.tabs');
   var caption = document.getElementById('slide-caption');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var i = 0, words = null, hold = {}; // hold: every reason to wait, by name
+  var i = 0, words = null, live = false, hold = {}; // hold: every reason to wait, by name
   bar.style.setProperty('--slide-ms', '6000ms');
 
   function wait(why, on) {
@@ -25,6 +25,8 @@ document.addEventListener('DOMContentLoaded', function () {
     return Promise.race([m.decode().catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]);
   }
 
+  var says = function (n) { return live && slides[n].getAttribute('data-live') || slides[n].getAttribute('data-caption'); };
+
   function go(n, ran) {
     n = (n + slides.length) % slides.length;
     if (n === i) return;
@@ -39,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
       Array.prototype.forEach.call(slides, function (s, k) { s.classList.toggle('on', k === n); s.setAttribute('aria-hidden', String(k !== n)); });
       caption.style.opacity = still ? '' : '0';
       clearTimeout(words);
-      words = setTimeout(function () { caption.textContent = slides[i].getAttribute('data-caption'); caption.style.opacity = ''; }, still ? 0 : 220);
+      words = setTimeout(function () { caption.textContent = says(i); caption.style.opacity = ''; }, still ? 0 : 220);
       ready((n + 1) % slides.length);
     });
   }
@@ -48,12 +50,15 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.animationName === 'tab-run' && !still && e.target === tabs[i]) go(i + 1, true);
   });
   Array.prototype.forEach.call(tabs, function (t, k) {
-    t.addEventListener('click', function () { go(k); });
+    t.addEventListener('click', function () { go(k); document.dispatchEvent(new CustomEvent('screen-pick', { detail: k })); });
     t.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault(); go(i + (e.key === 'ArrowRight' ? 1 : -1)); tabs[i].focus();
+      e.preventDefault(); tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].click(); tabs[i].focus();
     });
   });
+  // The app itself has taken the pictures' place (shortlist-live.js): no clock, and the tabs follow what the visitor opens.
+  document.addEventListener('live', function () { live = true; wait('live', true); bar.classList.add('no-clock'); caption.textContent = says(i); });
+  document.addEventListener('screen-seen', function (e) { go(e.detail); });
   frame.addEventListener('mouseenter', function () { wait('pointer', true); });
   frame.addEventListener('mouseleave', function () { wait('pointer', false); });
   bar.addEventListener('focusin', function (e) { wait('keyboard', e.target.matches(':focus-visible')); });

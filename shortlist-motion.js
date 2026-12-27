@@ -12,13 +12,12 @@
     var all = function (sel) { return document.querySelectorAll(sel); };
 
     // Hero: in sequence on load.
-    var hero = all('.hero > *');
+    var hero = all('.hero-text > *, .hero-pages');
     mark(hero, 90);
     requestAnimationFrame(function () { requestAnimationFrame(function () { Array.prototype.forEach.call(hero, function (el) { el.classList.add('in'); }); }); });
 
     if (root.classList.contains('stage')) return;
-    mark(all('.promo-frame, .preview .fit, .how h2, .privacy h2, .privacy .paras, .faq h2, .faq-list, .download > *'), 0);
-    mark(all('.step'), 120);
+    mark(all('.promo-frame, .preview .fit, .how h2, .how h3, .how-step, .faq h2, .faq-list, .download > *'), 0);
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

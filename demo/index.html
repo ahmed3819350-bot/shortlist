@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types shortlist-art">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, noarchive, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<title>Try Shortlist</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div id="splash" class="splash" aria-hidden="true">
+<div class="splash-inner">
+<svg class="splash-mark" viewBox="0 0 100 100" width="72" height="72">
+<rect class="sq" width="100" height="100" rx="18"/>
+<rect class="bar b1" x="22" y="28" width="56" height="11" rx="1"/>
+<rect class="bar b2" x="22" y="44.5" width="40" height="11" rx="1"/>
+<rect class="bar b3" x="22" y="61" width="22" height="11" rx="1"/>
+</svg>
+<span class="splash-word">Shortlist</span>
+</div>
+</div>
+<div class="titlebar"></div>
+<div class="body">
+<aside class="sidebar">
+<div class="brand"><img src="logo.svg" alt=""><span>Shortlist</span></div>
+<nav class="steps" aria-label="Main">
+<button class="step tab" data-view="profile"><span class="circle">1</span>My CV</button>
+<button class="step tab" data-view="apply"><span class="circle">2</span>New application</button>
+<button class="step tab" data-view="review" aria-disabled="true"><span class="circle">3</span>Documents</button>
+<button class="step tab navlink" data-view="apps"><span class="nav-ic" data-icon="folder"></span>Applications<span id="sub-apps" class="tab-count num"></span></button>
+<button class="step tab navlink hidden" data-view="prep"><span class="nav-ic" data-icon="chat"></span>Interview prep</button>
+<button class="step tab navlink" data-view="settings"><span class="nav-ic" data-icon="settings"></span>Settings</button>
+</nav>
+<button id="update-link" class="update-link hidden"></button>
+<div class="side-foot"><button id="theme-toggle" class="theme-switch" role="switch" aria-checked="true" aria-label="Dark mode" title="Light or dark"><span class="thumb"></span><span class="opt sun" data-icon="sun"></span><span class="opt moon" data-icon="moon"></span></button><button id="btn-bug" class="help-btn" aria-label="Report a bug" aria-haspopup="dialog" title="Report a bug"><span data-icon="bug" data-size="18"></span></button></div>
+</aside>
+<main class="main">
+<section id="view-profile" class="view hidden">
+<div class="scroll">
+<div id="profile-empty" class="start hidden">
+<img class="start-logo" src="logo.svg" alt="">
+<h1>Add your CV</h1>
+<p class="lead">Shortlist fits it to every job, and never makes anything up.</p>
+<button id="btn-import-2" class="btn primary big"><span data-icon="import"></span>Choose your CV</button>
+<span class="sub">Or drop it here. PDF, Word or LaTeX. It stays on this computer.</span>
+<div class="start-alt">
+<h2>No CV yet?</h2>
+<div class="row"><button id="btn-build-master" class="btn">Make one here</button><button id="btn-template" class="btn">Fill in a Word template</button></div>
+</div>
+</div>
+<div id="profile-done" class="start hidden">
+<h1 id="done-title">Your CV is in</h1>
+<div id="done-counts" class="counts"></div>
+<p class="lead">Next, find a job you like the look of.</p>
+<button id="btn-first-job" class="btn primary big">Add a job</button>
+<button id="btn-check-cv" class="btn text">Check my CV first</button>
+</div>
+<div id="profile-body" class="hidden">
+<div class="head">
+<h1>My CV</h1><span id="autosave" class="autosave" aria-live="polite"></span><span class="spacer"></span>
+<button id="btn-export-master" class="btn" title="Save your whole CV as a Word file and a PDF">Download</button>
+<button id="btn-import" class="btn" title="PDF, Word or LaTeX"><span data-icon="import"></span>Replace</button>
+</div>
+<div class="stack">
+<div id="profile-checks" class="fixes"></div>
+<div class="grid2">
+<div class="card" id="contact-group"><h2>Contact</h2><div class="form two" id="contact-form"></div></div>
+<div class="card" id="health-card"><h2>CV health<span id="health-score" class="health-score num"></span></h2><button id="btn-marked" class="btn">See it marked up</button><div id="health" class="health"></div></div>
+</div>
+<div class="card"><h2>Sections</h2><div id="cv-editor" class="cv-editor"></div></div>
+</div>
+</div>
+</div>
+</section>
+<section id="view-settings" class="view hidden">
+<div class="head"><h1>Settings</h1><span id="autosave-2" class="autosave" aria-live="polite"></span></div>
+<div class="scroll"><div class="sets">
+<section class="set"><h2>You</h2><div class="card">
+<label class="set-row"><span>Your field</span><select id="set-field"></select></label>
+<label class="set-row"><span>Title under your name</span><input id="set-title" placeholder="e.g. Graduate Engineer"></label>
+<div class="set-row"><span>Countries you can work in</span>
+<div class="multi" id="set-rtw">
+<button type="button" class="multi-btn" aria-haspopup="listbox" aria-expanded="false"><span class="multi-val"></span><span class="caret" data-icon="chevron" aria-hidden="true"></span></button>
+<div class="multi-pop hidden" role="listbox" aria-multiselectable="true" aria-label="Countries"></div>
+</div>
+</div>
+</div></section>
+<section class="set"><h2>Your documents</h2><div class="card">
+<div class="set-row"><span>Spelling</span><div class="seg" id="set-locale" role="radiogroup" aria-label="Spelling"><button role="radio" data-v="uk"><img src="flags/gb.svg" alt="">UK</button><button role="radio" data-v="us"><img src="flags/us.svg" alt="">US</button></div></div>
+<div class="set-row"><span>Link at the top of your CV</span><div class="seg" id="set-link" role="radiogroup" aria-label="Link at the top of your CV"><button role="radio" data-v="linkedin">LinkedIn</button><button role="radio" data-v="portfolio">Portfolio</button><button role="radio" data-v="github">GitHub</button></div></div>
+<div class="set-row"><span>Signature</span><div class="row"><img id="sig-img" class="sig-preview hidden" alt="Your signature"><button id="btn-sig" class="btn">Add image</button></div></div>
+</div></section>
+<section class="set"><h2>Style</h2><div class="card" id="look-home">
+<div id="look">
+<label class="set-row"><span>Layout</span>
+<select id="set-layout"><option value="auto">Choose for me</option><option value="clean">Clean, two pages</option><option value="classic">Classic, two pages</option><option value="jake">Jake's, one page</option></select>
+</label>
+<label class="set-row"><span>Font</span>
+<select id="set-font"><option value="">The layout's own</option><option value="carlito">Carlito (like Calibri)</option><option value="heros">Heros (like Arial)</option><option value="noto">Noto Sans</option><option value="termes">Termes (like Times)</option></select>
+</label>
+<div class="set-row"><span>Text size</span><div class="seg" id="set-size" role="radiogroup" aria-label="Text size"><button role="radio" data-v="normal">Normal</button><button role="radio" data-v="large">Large</button></div></div>
+<div class="set-row"><span>Line spacing</span><div class="seg" id="set-spacing" role="radiogroup" aria-label="Line spacing"><button role="radio" data-v="tight">Tight</button><button role="radio" data-v="normal">Normal</button><button role="radio" data-v="roomy">Roomy</button></div></div>
+<details id="look-names" class="fold"><summary>Section names</summary><div><button id="look-usual" class="btn hidden">Use the usual names</button></div></details>
+</div>
+</div></section>
+<section class="set"><h2>Saving</h2><div class="card">
+<div class="set-row"><span>Saved in</span><div class="row"><span id="save-root" class="path"></span><button id="btn-root" class="btn">Change</button></div></div>
+<label class="set-row"><span>Save a Word copy too</span><input type="checkbox" class="switch" id="set-word"></label>
+<label class="set-row"><span title="Projects and bullets you kept for similar jobs count towards the next choice. Worked out on this computer.">Learn from the CVs I save</span><input type="checkbox" class="switch" id="set-learn"></label>
+</div></section>
+<section class="set"><h2>Your data</h2><div class="card">
+<div class="set-row"><span>Where is my data?<small id="data-where"></small></span><div class="row"><button id="data-cv" class="btn">My CV</button><button id="data-docs" class="btn">My documents</button></div></div>
+<div class="set-row"><span>What goes online?<small id="data-online"></small></span></div>
+</div></section>
+<section class="set"><h2>The app</h2><div class="card">
+<label class="set-row"><span>Show Sam</span><input type="checkbox" class="switch" id="set-sam"></label>
+<label class="set-row"><span>Check spelling and grammar</span><input type="checkbox" class="switch" id="set-writing"></label>
+<label class="set-row"><span>Check for updates<small id="update-status"></small></span><input type="checkbox" class="switch" id="set-updates"></label>
+<div class="set-row"><span>Help</span><div class="row"><button id="help-tour" class="btn">Show me around</button><button id="help-keys" class="btn">Shortcuts</button><button id="help-log" class="btn">Error log</button></div></div>
+</div></section>
+</div></div>
+<div class="foot-note"><p class="copyright">&copy; 2026 Shortlist. All rights reserved.</p></div>
+</section>
+<section id="view-apply" class="view hidden">
+<div class="head"><h1>New application</h1><span class="spacer"></span><div class="seg" role="radiogroup" aria-label="Jobs"><button id="btn-one" role="radio">One job</button><button id="btn-compare" role="radio">Compare jobs</button></div></div>
+<div class="scroll" id="apply-one">
+<div class="grid-apply">
+<div class="card" id="phase-job">
+<h2>The job advert</h2>
+<textarea id="jd" aria-label="Job advert" aria-required="true" placeholder="Paste the whole advert here"></textarea>
+<div class="row"><button id="btn-paste" class="btn">Paste</button><button id="btn-analyse" class="btn primary" title="Ctrl+Enter">See my fit</button><button id="btn-other-job" class="btn hidden">Another job</button></div>
+</div>
+<div class="card" id="fit-card">
+<div id="analysis-empty"><h2>How well you fit</h2><div class="ghost"><span class="ghost-ring" aria-hidden="true">?</span><p class="muted">Paste an advert to see your match.</p></div></div>
+<div id="analysis" class="stack hidden">
+<h2 id="a-job"></h2>
+<div id="a-verdict"></div>
+<div id="a-notices" class="facts"></div>
+<div id="a-gap" class="gap"></div>
+<div class="row"><button id="btn-continue" class="btn primary" title="Ctrl+Enter">Continue</button></div>
+</div>
+<div id="phase-details" class="stack hidden">
+<h2>For your documents</h2>
+<div class="form">
+<div class="row2">
+<label class="field">Role<input id="f-role"></label>
+<label class="field">Company<input id="f-company"></label>
+</div>
+<label class="field" id="f-city-label" for="f-city">City you would move to<select id="f-city-pick" class="hidden" aria-label="City you would move to"></select><input id="f-city" maxlength="60" autocomplete="off" placeholder="Leave empty if you are not moving"></label>
+<label class="check"><input type="checkbox" id="f-cl" checked>Write a cover letter too</label>
+<div id="letter-fields" class="form folds">
+<div class="field"><label for="f-why">Why this company?</label><div class="sentence"><span>I am drawn to this role because</span><textarea id="f-why" rows="1" placeholder="it builds cleaner, safer infrastructure"></textarea></div><div id="why-suggest" class="suggest"></div></div>
+<div class="field"><label for="f-keen">What do you want to do there?</label><div class="sentence"><span>I am keen to</span><textarea id="f-keen" rows="1" placeholder="help take new projects from design to delivery"></textarea></div><div id="keen-suggest" class="suggest"></div></div>
+<label class="field">Who is it to?<input id="f-manager" placeholder="Leave empty for &quot;Dear Team&quot;"></label>
+</div>
+</div>
+<div class="row"><button id="btn-build" class="btn primary" title="Ctrl+Enter">Make my documents</button><button id="btn-back-fit" class="btn text">Back to my fit</button></div>
+</div>
+</div>
+</div>
+</div>
+<div class="scroll hidden" id="apply-compare">
+<div class="stack">
+<div id="cmp-results" class="card hidden"><h2>Best fit first</h2><div id="cmp-list" class="cmp-list"></div></div>
+<div class="card stack"><h2>Paste the adverts</h2><div id="cmp-boxes" class="cmp-boxes"></div>
+<div class="row"><button id="cmp-run" class="btn primary">Compare</button><button id="cmp-add" class="btn"><span data-icon="plus"></span>Add a job</button></div></div>
+</div>
+</div>
+</section>
+<section id="view-review" class="view hidden">
+<div class="head">
+<div class="titles"><h1 id="r-title"></h1><span id="r-built" class="sub"></span></div>
+<span class="updating hidden"><span class="spin" data-icon="spinner" data-size="14"></span>Updating</span>
+<div class="seg" id="r-locale" role="radiogroup" aria-label="Spelling" title="UK or US spelling"><button role="radio" data-v="uk" aria-label="UK spelling"><img src="flags/gb.svg" alt=""></button><button role="radio" data-v="us" aria-label="US spelling"><img src="flags/us.svg" alt=""></button></div>
+<div class="seg" id="r-link" role="radiogroup" aria-label="Link at the top" title="Link at the top of your CV"><button role="radio" data-v="linkedin">LinkedIn</button><button role="radio" data-v="portfolio">Portfolio</button><button role="radio" data-v="github">GitHub</button></div>
+<button id="btn-undo" class="btn hidden">Undo changes</button>
+<button id="btn-save" class="btn primary" title="Ctrl+S">Save</button>
+</div>
+<div class="notices"><div id="r-saved"></div><details id="r-tips" class="tips folds hidden"><summary><span data-icon="edit"></span><b id="r-tips-n"></b></summary><div id="r-notices" class="fixes"></div></details></div>
+<div class="panels">
+<div class="panel" id="panel-cv">
+<div class="panel-head"><h2>CV</h2><span class="hint">Click any line to change it</span><span class="spacer"></span><button id="btn-projects" class="btn small hidden" aria-label="Swap a project">Swap<span class="wide">&nbsp;a project</span></button><button id="btn-look" class="btn small">Style</button><button id="btn-mark-job" class="btn small">Check it</button><button id="why-toggle" class="btn small" aria-haspopup="dialog" aria-label="Why these choices?">Why<span class="wide">&nbsp;these choices?</span></button></div>
+<div class="pages" id="cv-pages"></div>
+<div class="zoom" role="group" aria-label="Zoom the CV">
+<button class="icon-btn zoom-out" aria-label="Zoom out" title="Zoom out (Ctrl+-)"><span data-icon="minus"></span></button>
+<button class="zoom-label" title="Fit width or whole page (Ctrl+0)">Fit width</button>
+<button class="icon-btn zoom-in" aria-label="Zoom in" title="Zoom in (Ctrl+=)"><span data-icon="plus"></span></button>
+</div>
+</div>
+<div class="panel" id="panel-cl">
+<div class="panel-head"><h2>Cover letter</h2></div>
+<div class="pages" id="cl-pages"></div>
+<div class="zoom" role="group" aria-label="Zoom the cover letter">
+<button class="icon-btn zoom-out" aria-label="Zoom out" title="Zoom out (Ctrl+-)"><span data-icon="minus"></span></button>
+<button class="zoom-label" title="Fit width or whole page (Ctrl+0)">Fit width</button>
+<button class="icon-btn zoom-in" aria-label="Zoom in" title="Zoom in (Ctrl+=)"><span data-icon="plus"></span></button>
+</div>
+</div>
+<aside class="rail hidden">
+<div id="rail-swap" class="rail-body hidden">
+<div class="rail-top"><h2>Swap a project</h2><button class="icon-btn" id="swap-close" aria-label="Close"><span data-icon="close" data-size="20"></span></button></div>
+<div id="why-projects" class="swap"></div>
+</div>
+<div id="rail-look" class="rail-body hidden">
+<div class="rail-top"><h2>Style</h2><button class="icon-btn" id="look-close" aria-label="Close"><span data-icon="close" data-size="20"></span></button></div>
+</div>
+<div id="rail-next" class="rail-body hidden">
+<h2>Changed</h2><p class="hint">Click another line to keep going.</p>
+<div class="row"><button class="btn" id="btn-both">See both documents</button></div>
+</div>
+<div id="edit" class="rail-body hidden">
+<div class="rail-top"><h2 id="ed-title"></h2><button class="icon-btn" id="ed-close" aria-label="Close"><span data-icon="close" data-size="20"></span></button></div>
+<textarea id="ed-text" rows="7" aria-label="Text"></textarea>
+<div id="ed-more"></div>
+<div class="row"><button class="btn primary" id="ed-apply" disabled title="Ctrl+Enter">Done</button><button class="btn" id="ed-remove">Remove</button><button class="btn text" id="ed-restore">Reset</button></div>
+<div id="ed-tips" class="ed-tips"></div>
+<div id="ed-alts" class="swap"></div>
+</div>
+</aside>
+</div>
+</section>
+<section id="view-check" class="view hidden">
+<div class="head"><button id="check-back" class="btn"></button><div class="titles"><h1 id="check-title"></h1><span id="check-sub" class="sub"></span></div><span id="check-score"></span></div>
+<div class="mk"><div class="mk-paper" id="mk-paper"></div><div class="mk-side" id="mk-side"></div></div>
+</section>
+<section id="view-apps" class="view hidden">
+<div class="head"><h1>Applications</h1><span class="spacer"></span><button id="btn-apps-export" class="btn" title="For Excel or Google Sheets">Export</button><button id="btn-open" class="btn" title="Open a saved application from its folder (Ctrl+O)"><span data-icon="folder"></span>Open a file</button></div>
+<div class="scroll">
+<div id="apps-filter" class="filters" role="radiogroup" aria-label="Show"></div>
+<div id="apps-list" class="apps-list"></div>
+<div id="apps-empty" class="start hidden">
+<p class="lead">Every job you save shows up here.</p>
+<button id="btn-empty-new" class="btn primary big">Add a job</button>
+</div>
+</div>
+</section>
+<section id="view-prep" class="view hidden">
+<div class="head"><h1>Interview prep</h1><span class="spacer"></span><label id="prep-pick"><select id="prep-app" class="small-select" aria-label="Application to prepare for"></select></label></div>
+<div class="scroll">
+<div id="prep-topics" class="filters" role="radiogroup" aria-label="Topic"></div>
+<div id="prep-list" class="apps-list"></div>
+<p id="prep-none" class="muted hidden">This advert names too few duties to draw questions from. Pick another topic.</p>
+</div>
+</section>
+<div id="busy" class="busy hidden"><div class="busy-pill" role="status" aria-live="polite" tabindex="-1"><span class="sl-mark" aria-hidden="true"><i></i><i></i><i></i></span><span id="busy-text">Working…</span></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+</main>
+</div>
+<div id="why" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="why-title">
+<div class="modal-card wide">
+<div class="rail-top"><h2 id="why-title">Why these choices?</h2><button class="icon-btn" id="why-close" aria-label="Close"><span data-icon="close" data-size="20"></span></button></div>
+<div id="why-body" class="why-body"></div>
+</div>
+</div>
+<div id="bug" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bug-title">
+<div class="modal-card">
+<h2 id="bug-title">Report a bug</h2>
+<label class="field"><span>What went wrong?<span class="req-mark" aria-hidden="true">*</span></span><textarea id="bug-what" aria-required="true" rows="3" maxlength="4000" placeholder="e.g. The cover letter preview stayed blank after I pressed Make my documents."></textarea></label>
+<label class="field">What did you do just before?<textarea id="bug-steps" rows="3" maxlength="4000" placeholder="e.g. Added my CV as a PDF, then pasted a job."></textarea></label>
+<div class="field">Screenshots (optional)
+<div id="bug-drop" class="bug-drop" tabindex="0" role="button" aria-label="Add screenshots: paste with Ctrl+V, drop an image, or click to choose">
+<span class="muted">Paste, drop or click to add</span>
+<div id="bug-shots" class="bug-shots"></div>
+</div>
+<input type="file" id="bug-file" accept="image/png,image/jpeg" multiple hidden>
+</div>
+<label class="check"><input type="checkbox" id="bug-log" checked> Include the error log (without your Windows user name)</label>
+<div class="row"><span class="spacer"></span><button class="btn" id="bug-cancel">Cancel</button><button class="btn primary" id="bug-send">Send</button></div>
+</div>
+</div>
+<div id="keys" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="keys-title">
+<div class="modal-card">
+<h2 id="keys-title">Shortcuts</h2>
+<dl class="keys">
+<dt>Ctrl+Enter</dt><dd>Next step</dd>
+<dt>Ctrl+S</dt><dd>Save</dd>
+<dt>Ctrl+O</dt><dd>Open a saved application</dd>
+<dt>Ctrl+1 to 5</dt><dd>My CV, New application, Documents, Applications, Settings</dd>
+<dt>Ctrl+= and Ctrl+-</dt><dd>Zoom</dd>
+<dt>Ctrl+0</dt><dd>Fit width or whole page</dd>
+<dt>Esc</dt><dd>Close</dd>
+</dl>
+<div class="row"><span class="spacer"></span><button class="btn primary" id="keys-close">Close</button></div>
+</div>
+</div>
+<script src="libphonenumber.js"></script>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
