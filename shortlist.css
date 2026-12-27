@@ -357,3 +357,9 @@ footer .private + span { margin-left: auto; }
 .sam-extras .b1 { fill: var(--sam-soft); }
 .sam-extras .b2 { fill: var(--sam-limb); }
 .sam-extras .puff { fill: var(--line); }
+
+/* Privacy: a page of plain text */
+main .plain-page { box-sizing: border-box; max-width: 800px; padding: 56px 20px 72px; }
+.plain-page h1 { font: 500 46px/1.1 var(--head); margin-bottom: 18px; } .plain-page h2 { font-size: 24px; margin: 34px 0 8px; }
+.plain-page p { font-size: 17px; line-height: 1.6; margin: 0 0 12px; } .plain-page .date { color: var(--muted); font-size: 15px; margin-top: 34px; }
+.plain-page a, footer .private a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
