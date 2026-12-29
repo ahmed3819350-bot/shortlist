@@ -53,13 +53,15 @@
 <div id="profile-done" class="start hidden">
 <h1 id="done-title">Your CV is in</h1>
 <div id="done-counts" class="counts"></div>
-<p class="lead">Next, find a job you like the look of.</p>
+<p class="lead" id="done-lead">Next, find a job you like the look of.</p>
+<div id="done-missed" class="missed-at"></div>
 <button id="btn-first-job" class="btn primary big">Add a job</button>
-<button id="btn-check-cv" class="btn text">Check my CV first</button>
+<button id="btn-check-cv" class="btn text">Review my CV first</button>
 </div>
 <div id="profile-body" class="hidden">
 <div class="head">
 <h1>My CV</h1><span id="autosave" class="autosave" aria-live="polite"></span><span class="spacer"></span>
+<button id="btn-guide" class="btn hidden">Carry on with the guide</button>
 <button id="btn-export-master" class="btn" title="Save your whole CV as a Word file and a PDF">Download</button>
 <button id="btn-import" class="btn" title="PDF, Word or LaTeX"><span data-icon="import"></span>Replace</button>
 </div>
@@ -67,7 +69,7 @@
 <div id="profile-checks" class="fixes"></div>
 <div class="grid2">
 <div class="card" id="contact-group"><h2>Contact</h2><div class="form two" id="contact-form"></div></div>
-<div class="card" id="health-card"><h2>CV health<span id="health-score" class="health-score num"></span></h2><button id="btn-marked" class="btn">See it marked up</button><div id="health" class="health"></div></div>
+<div class="card" id="health-card"><h2>CV health<span id="health-score" class="health-score num"></span></h2><button id="btn-marked" class="btn">Review my CV</button><div id="health" class="health"></div></div>
 </div>
 <div class="card"><h2>Sections</h2><div id="cv-editor" class="cv-editor"></div></div>
 </div>
@@ -79,7 +81,7 @@
 <div class="scroll"><div class="sets">
 <section class="set"><h2>You</h2><div class="card">
 <label class="set-row"><span>Your field</span><select id="set-field"></select></label>
-<label class="set-row"><span>Title under your name</span><input id="set-title" placeholder="e.g. Graduate Engineer"></label>
+<label class="set-row"><span>Title under your name</span><input id="set-title" placeholder="The job title you are after"></label>
 <div class="set-row"><span>Countries you can work in</span>
 <div class="multi" id="set-rtw">
 <button type="button" class="multi-btn" aria-haspopup="listbox" aria-expanded="false"><span class="multi-val"></span><span class="caret" data-icon="chevron" aria-hidden="true"></span></button>
@@ -92,7 +94,7 @@
 <div class="set-row"><span>Link at the top of your CV</span><div class="seg" id="set-link" role="radiogroup" aria-label="Link at the top of your CV"><button role="radio" data-v="linkedin">LinkedIn</button><button role="radio" data-v="portfolio">Portfolio</button><button role="radio" data-v="github">GitHub</button></div></div>
 <div class="set-row"><span>Signature</span><div class="row"><img id="sig-img" class="sig-preview hidden" alt="Your signature"><button id="btn-sig" class="btn">Add image</button></div></div>
 </div></section>
-<section class="set"><h2>Style</h2><div class="card" id="look-home">
+<section class="set"><h2>Layout</h2><div class="card" id="look-home">
 <div id="look">
 <label class="set-row"><span>Layout</span>
 <select id="set-layout"><option value="auto">Choose for me</option><option value="clean">Clean, two pages</option><option value="classic">Classic, two pages</option><option value="jake">Jake's, one page</option></select>
@@ -151,9 +153,9 @@
 <label class="field" id="f-city-label" for="f-city">City you would move to<select id="f-city-pick" class="hidden" aria-label="City you would move to"></select><input id="f-city" maxlength="60" autocomplete="off" placeholder="Leave empty if you are not moving"></label>
 <label class="check"><input type="checkbox" id="f-cl" checked>Write a cover letter too</label>
 <div id="letter-fields" class="form folds">
-<div class="field"><label for="f-why">Why this company?</label><div class="sentence"><span>I am drawn to this role because</span><textarea id="f-why" rows="1" placeholder="it builds cleaner, safer infrastructure"></textarea></div><div id="why-suggest" class="suggest"></div></div>
-<div class="field"><label for="f-keen">What do you want to do there?</label><div class="sentence"><span>I am keen to</span><textarea id="f-keen" rows="1" placeholder="help take new projects from design to delivery"></textarea></div><div id="keen-suggest" class="suggest"></div></div>
 <label class="field">Who is it to?<input id="f-manager" placeholder="Leave empty for &quot;Dear Team&quot;"></label>
+<div class="field"><label for="f-why">Why this company?</label><div class="sentence"><span>I am drawn to this role because</span><textarea id="f-why" rows="1" placeholder="it trains its people well and promotes from within"></textarea></div><div id="why-suggest" class="suggest"></div></div>
+<div class="field"><label for="f-keen">What do you want to do there?</label><div class="sentence"><span>I am keen to</span><textarea id="f-keen" rows="1" placeholder="help take new projects from design to delivery"></textarea></div><div id="keen-suggest" class="suggest"></div></div>
 </div>
 </div>
 <div class="row"><button id="btn-build" class="btn primary" title="Ctrl+Enter">Make my documents</button><button id="btn-back-fit" class="btn text">Back to my fit</button></div>
@@ -181,7 +183,7 @@
 <div class="notices"><div id="r-saved"></div><details id="r-tips" class="tips folds hidden"><summary><span data-icon="edit"></span><b id="r-tips-n"></b></summary><div id="r-notices" class="fixes"></div></details></div>
 <div class="panels">
 <div class="panel" id="panel-cv">
-<div class="panel-head"><h2>CV</h2><span class="hint">Click any line to change it</span><span class="spacer"></span><button id="btn-projects" class="btn small hidden" aria-label="Swap a project">Swap<span class="wide">&nbsp;a project</span></button><button id="btn-look" class="btn small">Style</button><button id="btn-mark-job" class="btn small">Check it</button><button id="why-toggle" class="btn small" aria-haspopup="dialog" aria-label="Why these choices?">Why<span class="wide">&nbsp;these choices?</span></button></div>
+<div class="panel-head"><h2>CV</h2><span class="hint">Click a line to edit it</span><span class="spacer"></span><button id="btn-projects" class="btn small hidden" aria-label="Swap a project">Swap<span class="wide">&nbsp;a project</span></button><button id="btn-look" class="btn small">Layout</button><button id="btn-mark-job" class="btn small" aria-label="Review my CV">Review<span class="full">&nbsp;my CV</span></button><button id="why-toggle" class="btn small" aria-haspopup="dialog" aria-label="Why these choices?">Why<span class="wide">&nbsp;these choices?</span></button></div>
 <div class="pages" id="cv-pages"></div>
 <div class="zoom" role="group" aria-label="Zoom the CV">
 <button class="icon-btn zoom-out" aria-label="Zoom out" title="Zoom out (Ctrl+-)"><span data-icon="minus"></span></button>
@@ -204,7 +206,7 @@
 <div id="why-projects" class="swap"></div>
 </div>
 <div id="rail-look" class="rail-body hidden">
-<div class="rail-top"><h2>Style</h2><button class="icon-btn" id="look-close" aria-label="Close"><span data-icon="close" data-size="20"></span></button></div>
+<div class="rail-top"><h2>Layout</h2><button class="icon-btn" id="look-close" aria-label="Close"><span data-icon="close" data-size="20"></span></button></div>
 </div>
 <div id="rail-next" class="rail-body hidden">
 <h2>Changed</h2><p class="hint">Click another line to keep going.</p>
@@ -287,6 +289,7 @@
 </div>
 </div>
 <script src="libphonenumber.js"></script>
+<script src="contact-rules.js"></script>
 <script type="module" src="demo.js"></script>
 </body>
 </html>

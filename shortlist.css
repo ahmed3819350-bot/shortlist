@@ -193,19 +193,6 @@ h2 { font-family: var(--head); font-weight: 500; font-size: clamp(30px, 3.6vw, 4
 .download .note { max-width: 640px; }
 .download .row { justify-content: center; flex-wrap: wrap; }
 
-/* The Windows warning, drawn small, with the button to press marked */
-.warn { width: min(640px, 100%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.warn h3 { font-family: var(--head); font-size: 22px; font-weight: 500; line-height: 1.25; }
-.warn > p { font-size: 15px; color: var(--body); text-wrap: balance; }
-.warn-steps { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: min(520px, 100%); margin-top: 8px; font-size: 15px; color: var(--text); }
-.warn-steps li { display: flex; flex-direction: column; gap: 10px; }
-.mini { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; height: 128px; padding: 14px 16px; border-radius: 6px; background: #1F5A9E; color: #fff; text-align: left; }
-.mini b { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-.mini i { width: 88%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .38); } .mini i.short { width: 56%; }
-.mini u, .mini em { font-size: 13px; font-style: normal; outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
-.mini u { margin-top: 6px; } .mini em { margin: auto 0 0 auto; padding: 3px 12px; background: rgba(255, 255, 255, .2); }
-.warn details { margin-top: 6px; font-size: 14px; color: var(--muted); } .warn summary { cursor: pointer; } .warn summary:hover { color: var(--accent); }
-.warn details p { margin-top: 8px; } .warn code { font-family: var(--mono); font-size: 13px; color: var(--text); overflow-wrap: anywhere; user-select: all; }
 
 /* FAQ */
 .faq { display: flex; flex-direction: column; gap: 40px; padding: 72px 32px; }
@@ -285,8 +272,8 @@ footer .private + span { margin-left: auto; }
 .stage .download h2 { --d: 60ms; } .stage .download .row { --d: 130ms; } .stage .download .note { --d: 200ms; }
 
 /* A short window keeps the words and drops the small pictures. */
-@media (max-height: 860px) { .stage .download { gap: 18px; padding-top: 20px; padding-bottom: 20px; } .stage .download > .mark { display: none; } .stage .mini { height: 104px; } }
-@media (max-height: 720px) { .stage .mini { display: none; } .stage .download h2 { font-size: 36px; } }
+@media (max-height: 860px) { .stage .download { gap: 18px; padding-top: 20px; padding-bottom: 20px; } .stage .download > .mark { display: none; } }
+@media (max-height: 720px) { .stage .download h2 { font-size: 36px; } }
 @media (max-width: 720px) {
   header nav a.link { display: none; }
   header nav { gap: 10px; } header.top .wrap { gap: 12px; } .brand { font-size: 26px; gap: 10px; } .brand svg { width: 32px; height: 32px; } .btn-nav { padding: 0 22px; }

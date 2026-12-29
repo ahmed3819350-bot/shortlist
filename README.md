@@ -8,19 +8,15 @@ Shortlist builds a tailored CV and cover letter for each job you apply to, from 
 
 **Website:** [ahmed3819350-bot.github.io/shortlist](https://ahmed3819350-bot.github.io/shortlist/)
 
-**[Download Shortlist for Windows](https://github.com/ahmed3819350-bot/shortlist/releases/latest)** (Windows 10 or 11, 64-bit, 144 MB)
+**[Get Shortlist from the Microsoft Store](https://apps.microsoft.com/detail/9MW4JWT2DS98)** (free, Windows 10 or 11, 64-bit)
 
-Everything it needs, including the LaTeX engine that typesets the PDFs and the matching model, is inside the installer.
-
-### "Windows protected your PC"
-
-The installer is not code-signed yet, so Windows SmartScreen may show this warning the first time. Click **More info**, then **Run anyway**.
+Everything it needs, including the LaTeX engine that typesets the PDFs and the matching model, is inside the app. The Store keeps it up to date.
 
 ## How it works
 
 1. **Import your master CV** once: the long version with everything you have done, as a PDF, a Word file (.docx) or LaTeX (.tex). No master CV yet? Build one in Shortlist, step by step, or fill in its Word template. You can correct anything it imported in the app.
 2. **Paste a job posting.** Shortlist tells you how well you fit (Strong fit, Good fit, A stretch or Long shot), flags the visa clause, the degree asked for and the locations, and shows which of the posting's skills your CV proves, only lists, or is missing.
-3. **Review and save.** Shortlist picks the projects, bullets, modules and skills that best match the job, writes a cover letter, and shows both side by side. Click any part to edit it, swap in another project with one click, approve each document, then save. Each job gets its own folder with the CV and cover letter as PDF and LaTeX, and optionally Word.
+3. **Review and save.** Shortlist picks the projects, bullets, modules and skills that best match the job, writes a cover letter, and shows both side by side. Click any part to edit it, swap in another project with one click, approve each document, then save. Each job gets its own folder with the CV and cover letter as PDF, Word and LaTeX.
 4. **Track it.** Every saved application is listed with its fit and status (saved, applied, online test, interview, assessment centre, offer or rejected), together with the job posting it was built from.
 
 ## How it chooses
@@ -66,13 +62,17 @@ Many employers run every CV through an applicant-tracking system (ATS) before a 
 - What hiring software reads: Shortlist reads your finished PDF back and checks every skill on it survives as text
 - Warnings for bullets with no figure or no stated result, folded into one bar
 - Job numbers and reference IDs never appear in a cover letter
-- Word copies (.docx) of both documents, if you want them
+- Word copies (.docx) of both documents, which you can turn off
 
 **After you save**
 - Applications: every saved application with its fit, status and job posting
 - The job posting is kept with each application. Postings are often taken down once applications close, and the copy you applied to is easy to lose. With Shortlist you can reread exactly what the employer asked for before an interview, copy it, and see which of its requirements your CV proves.
 - Reopen any saved application, with the choices it was saved with, to edit and save it again
 - Export all your applications as a CSV for Excel or Google Sheets
+
+**Before the interview**
+- Interview prep: the questions an advert is likely to lead to, with the work in your own CV that answers each one
+- The common interview questions, with how to answer and what to avoid
 
 **Your master CV**
 - Import from PDF, Word or LaTeX, build one in the app step by step (dates picked from a calendar), or start from the blank Word template
@@ -87,7 +87,7 @@ Many employers run every CV through an applicant-tracking system (ATS) before a 
 
 ## Privacy
 
-Shortlist works offline. Your profile and settings stay in `%APPDATA%\Shortlist` on your PC, and your documents go to the folder you choose (`Documents\Shortlist` by default). It goes online only if you turn on update checks in Settings, when it asks GitHub for the latest version number, or when you send a bug report, which contains only what you write in the report window.
+Shortlist works offline. Your profile and settings stay on your PC, and your documents go to the folder you choose (`Documents\Shortlist` by default). The Store updates the app. A bug report is a draft in your own email app, and nothing leaves until you send it. See the [privacy page](https://ahmed3819350-bot.github.io/shortlist/privacy.html).
 
 ## Credits
 
