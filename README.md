@@ -95,4 +95,4 @@ Jake's resume layout is adapted from "Resume in Latex" by Jake Gutierrez, based 
 
 The matching model is all-MiniLM-L6-v2 by the sentence-transformers project (Apache License 2.0), in the ONNX version by Xenova, run by ONNX Runtime Web (MIT License).
 
-© 2026 Shortlist. All rights reserved. Free to download and use; copying, changing or redistributing the app, its design or this site is not allowed. See the [licence](LICENSE). Open-source parts keep their own licences: [third-party notices](THIRD-PARTY-NOTICES.txt).
+© 2027 Shortlist. All rights reserved. Free to download and use; copying, changing or redistributing the app, its design or this site is not allowed. See the [licence](LICENSE). Open-source parts keep their own licences: [third-party notices](THIRD-PARTY-NOTICES.txt).
