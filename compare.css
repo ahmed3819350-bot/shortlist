@@ -1,7 +1,6 @@
 /* Offline CV makers, side by side (offline-cv-makers.html) */
 main .compare { max-width: 1064px; }
 .compare > .lead { max-width: none; }
-.compare > .lead + .note { margin-top: 10px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sprite { position: absolute; }
 .compare .i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
